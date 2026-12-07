@@ -1,0 +1,949 @@
+{
+  "exhaustive": {
+    "nbHits": false,
+    "typo": false
+  },
+  "exhaustiveNbHits": false,
+  "exhaustiveTypo": false,
+  "hits": [
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "torginus"
+        },
+        "comment_text": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "Omg, 2 companies with a P/E of 450 and 500 respectively. I mean SpaceX's main business is kind of a pipe dream, but <em>Tesla</em> has been selling cars for 15 years.<p>Just how do you have an established manufacturer of something have a P/E of 450?<p>Like all the other car companies combined are worth 1.3T and <em>Tesla</em> is 1.6T on its own. If every car sold everywhere was a <em>Tesla</em>, it still wouldn't make sense.<p>And that one is the grounded and sensible one of the bunch."
+        },
+        "story_title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> and SpaceX end talks over merger"
+        },
+        "story_url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2"
+        }
+      },
+      "_tags": [
+        "comment",
+        "author_torginus",
+        "story_50794287"
+      ],
+      "author": "torginus",
+      "comment_text": "Omg, 2 companies with a P&#x2F;E of 450 and 500 respectively. I mean SpaceX&#x27;s main business is kind of a pipe dream, but Tesla has been selling cars for 15 years.<p>Just how do you have an established manufacturer of something have a P&#x2F;E of 450?<p>Like all the other car companies combined are worth 1.3T and Tesla is 1.6T on its own. If every car sold everywhere was a Tesla, it still wouldn&#x27;t make sense.<p>And that one is the grounded and sensible one of the bunch.",
+      "created_at": "2026-12-07T17:17:38Z",
+      "created_at_i": 1796663858,
+      "objectID": "50797742",
+      "parent_id": 50794977,
+      "story_id": 50794287,
+      "story_title": "Tesla and SpaceX end talks over merger",
+      "story_url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+      "updated_at": "2026-12-07T17:18:54Z"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "mixdup"
+        },
+        "comment_text": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "Does <em>Tesla</em> do AI powered humanoid robots? The last time (granted, it's been a while) I heard about <em>Tesla</em> humanoid robots at a social function making drinks, it turned out there were people in the back controlling them"
+        },
+        "story_title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> and SpaceX end talks over merger"
+        },
+        "story_url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2"
+        }
+      },
+      "_tags": [
+        "comment",
+        "author_mixdup",
+        "story_50794287"
+      ],
+      "author": "mixdup",
+      "comment_text": "Does Tesla do AI powered humanoid robots? The last time (granted, it&#x27;s been a while) I heard about Tesla humanoid robots at a social function making drinks, it turned out there were people in the back controlling them",
+      "created_at": "2026-12-07T17:15:13Z",
+      "created_at_i": 1796663713,
+      "objectID": "50797702",
+      "parent_id": 50796008,
+      "story_id": 50794287,
+      "story_title": "Tesla and SpaceX end talks over merger",
+      "story_url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+      "updated_at": "2026-12-07T17:18:26Z"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "lukasm"
+        },
+        "comment_text": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "Yes, <em>Tesla</em> is no longer a car company. I wish someone would license the tech and build the best electric car."
+        },
+        "story_title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> and SpaceX end talks over merger"
+        },
+        "story_url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2"
+        }
+      },
+      "_tags": [
+        "comment",
+        "author_lukasm",
+        "story_50794287"
+      ],
+      "author": "lukasm",
+      "comment_text": "Yes, Tesla is no longer a car company. I wish someone would license the tech and build the best electric car.",
+      "created_at": "2026-12-07T17:14:42Z",
+      "created_at_i": 1796663682,
+      "objectID": "50797696",
+      "parent_id": 50796406,
+      "story_id": 50794287,
+      "story_title": "Tesla and SpaceX end talks over merger",
+      "story_url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+      "updated_at": "2026-12-07T17:18:26Z"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "user43928"
+        },
+        "comment_text": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "Yes, that much is clear. <em>Tesla</em> and their Shanghai factory is understood to be a catalyst for China's EV industry.<p>One thing we can certainly agree on is that Musk's political turn had an effect on popularity.<p>In these discussions on here, I feel that I am talking to people with mostly very motivated opinions."
+        },
+        "story_title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> and SpaceX end talks over merger"
+        },
+        "story_url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2"
+        }
+      },
+      "_tags": [
+        "comment",
+        "author_user43928",
+        "story_50794287"
+      ],
+      "author": "user43928",
+      "comment_text": "Yes, that much is clear. Tesla and their Shanghai factory is understood to be a catalyst for China&#x27;s EV industry.<p>One thing we can certainly agree on is that Musk&#x27;s political turn had an effect on popularity.<p>In these discussions on here, I feel that I am talking to people with mostly very motivated opinions.",
+      "created_at": "2026-12-07T17:13:07Z",
+      "created_at_i": 1796663587,
+      "objectID": "50797673",
+      "parent_id": 50797057,
+      "story_id": 50794287,
+      "story_title": "Tesla and SpaceX end talks over merger",
+      "story_url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+      "updated_at": "2026-12-07T17:18:26Z"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "LightBug1"
+        },
+        "comment_text": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "I refer you to my answer given earlier today:<p>&quot;Hopefully, as the merger is hyped and talked about, the market will come to understand how irrational [<em>Tesla</em>'s share price] is on ...\nThe law of unintended consequences ...&quot;<p><em>Tesla</em> currently -10.85% ... the drop should be five to eight times that ...<p>Said merger talks:<p>Elon at <em>Tesla</em>: &quot;fuck me, I just lost X billions and face losing much more when my Emperor's New Clothes act gets torn apart. I mean, if I can't even convince SpaceX shareholders, how on earth can I convince the market?&quot;<p>Elon at SpaceX: &quot;Ok, let's try to quietly end merger talks. I fucked this up. Natch&quot;."
+        },
+        "story_title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> and SpaceX end talks over merger"
+        },
+        "story_url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2"
+        }
+      },
+      "_tags": [
+        "comment",
+        "author_LightBug1",
+        "story_50794287"
+      ],
+      "author": "LightBug1",
+      "comment_text": "I refer you to my answer given earlier today:<p>&quot;Hopefully, as the merger is hyped and talked about, the market will come to understand how irrational [Tesla&#x27;s share price] is on ...\nThe law of unintended consequences ...&quot;<p>Tesla currently -10.85% ... the drop should be five to eight times that ...<p>Said merger talks:<p>Elon at Tesla: &quot;fuck me, I just lost X billions and face losing much more when my Emperor&#x27;s New Clothes act gets torn apart. I mean, if I can&#x27;t even convince SpaceX shareholders, how on earth can I convince the market?&quot;<p>Elon at SpaceX: &quot;Ok, let&#x27;s try to quietly end merger talks. I fucked this up. Natch&quot;.",
+      "created_at": "2026-12-07T17:08:52Z",
+      "created_at_i": 1796663332,
+      "objectID": "50797613",
+      "parent_id": 50794287,
+      "story_id": 50794287,
+      "story_title": "Tesla and SpaceX end talks over merger",
+      "story_url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+      "updated_at": "2026-12-07T17:18:54Z"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "user43928"
+        },
+        "comment_text": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "How is that remotely questionable? I understand <em>Tesla</em> allocated their new AI hardware module generation exclusively to Optimus, keeping new cars on the older one."
+        },
+        "story_title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> and SpaceX end talks over merger"
+        },
+        "story_url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2"
+        }
+      },
+      "_tags": [
+        "comment",
+        "author_user43928",
+        "story_50794287"
+      ],
+      "author": "user43928",
+      "comment_text": "How is that remotely questionable? I understand Tesla allocated their new AI hardware module generation exclusively to Optimus, keeping new cars on the older one.",
+      "created_at": "2026-12-07T17:06:05Z",
+      "created_at_i": 1796663165,
+      "objectID": "50797575",
+      "parent_id": 50796917,
+      "story_id": 50794287,
+      "story_title": "Tesla and SpaceX end talks over merger",
+      "story_url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+      "updated_at": "2026-12-07T17:07:55Z"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "brightball"
+        },
+        "comment_text": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "Much of the valuation for <em>Tesla</em>, for years, has been around Cybercab.<p>That valuation comes from all of the efficiency improvements made in accelerating the manufacturing process, while refining the customer experience and fine tuning FSD.<p>The <em>Tesla</em> Model Y has been the best selling vehicle, globally, for several years running. The Model 3 is usually not far behind that.<p>In that time, FSD (Supervised) has been out for a while. It's 4-6x safer than a human driver after driving 17 billion+ miles thus far. I've got a Model 3 and never thought I would trust FSD. At this point it's so good, I don't even see the point of grabbing the wheel anymore.<p>Cybercab costs &lt; $30,000 and in Austin has already overtaken Waymo, who's vehicles cost between $100,000-130,000 each. Waymo, the next closest FSD competitor in terms of FSD miles driven has managed 300 million+ miles comparatively to <em>Tesla</em>'s 17 billion.<p><em>Tesla</em> is so far ahead in FSD, with such an efficient manufacturing process that the only delay is regulatory approval. You can expect Cybercab to rapidly take over every market where it's approved. At the price point to use Cybercab it makes not owning a car, even in suburban areas, significantly more plausible.<p>Sure, there's the robots too but there's also solution for data center power with Megapacks.<p><a href=\"https://www.tesla.com/megapack\" rel=\"nofollow\">https://www.<em>tesla</em>.com/megapack</a><p>And that's just the things we know about so far. They deliver on <i>everything</i> and people keep trying to hold onto these crazy innovations sometimes being later than expected...while still far ahead of the entire rest of the world."
+        },
+        "story_title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> and SpaceX end talks over merger"
+        },
+        "story_url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2"
+        }
+      },
+      "_tags": [
+        "comment",
+        "author_brightball",
+        "story_50794287"
+      ],
+      "author": "brightball",
+      "comment_text": "Much of the valuation for Tesla, for years, has been around Cybercab.<p>That valuation comes from all of the efficiency improvements made in accelerating the manufacturing process, while refining the customer experience and fine tuning FSD.<p>The Tesla Model Y has been the best selling vehicle, globally, for several years running. The Model 3 is usually not far behind that.<p>In that time, FSD (Supervised) has been out for a while. It&#x27;s 4-6x safer than a human driver after driving 17 billion+ miles thus far. I&#x27;ve got a Model 3 and never thought I would trust FSD. At this point it&#x27;s so good, I don&#x27;t even see the point of grabbing the wheel anymore.<p>Cybercab costs &lt; $30,000 and in Austin has already overtaken Waymo, who&#x27;s vehicles cost between $100,000-130,000 each. Waymo, the next closest FSD competitor in terms of FSD miles driven has managed 300 million+ miles comparatively to Tesla&#x27;s 17 billion.<p>Tesla is so far ahead in FSD, with such an efficient manufacturing process that the only delay is regulatory approval. You can expect Cybercab to rapidly take over every market where it&#x27;s approved. At the price point to use Cybercab it makes not owning a car, even in suburban areas, significantly more plausible.<p>Sure, there&#x27;s the robots too but there&#x27;s also solution for data center power with Megapacks.<p><a href=\"https:&#x2F;&#x2F;www.tesla.com&#x2F;megapack\" rel=\"nofollow\">https:&#x2F;&#x2F;www.tesla.com&#x2F;megapack</a><p>And that&#x27;s just the things we know about so far. They deliver on <i>everything</i> and people keep trying to hold onto these crazy innovations sometimes being later than expected...while still far ahead of the entire rest of the world.",
+      "created_at": "2026-12-07T17:04:05Z",
+      "created_at_i": 1796663045,
+      "objectID": "50797550",
+      "parent_id": 50795853,
+      "story_id": 50794287,
+      "story_title": "Tesla and SpaceX end talks over merger",
+      "story_url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+      "updated_at": "2026-12-07T17:19:24Z"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "the_real_cher"
+        },
+        "comment_text": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "Everybody knows it wasnt about putting data centers into space but about propping up failing <em>Tesla</em> with SpaceX for Elon's inverstors.<p>Same exact thing happened with Twitter/X.<p>It would piss me off if I was a SpaceX investor though to see Elon diluting his only successful company with his failing ones."
+        },
+        "story_title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> and SpaceX end talks over merger"
+        },
+        "story_url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2"
+        }
+      },
+      "_tags": [
+        "comment",
+        "author_the_real_cher",
+        "story_50794287"
+      ],
+      "author": "the_real_cher",
+      "comment_text": "Everybody knows it wasnt about putting data centers into space but about propping up failing Tesla with SpaceX for Elon&#x27;s inverstors.<p>Same exact thing happened with Twitter&#x2F;X.<p>It would piss me off if I was a SpaceX investor though to see Elon diluting his only successful company with his failing ones.",
+      "created_at": "2026-12-07T17:03:25Z",
+      "created_at_i": 1796663005,
+      "objectID": "50797545",
+      "parent_id": 50794287,
+      "story_id": 50794287,
+      "story_title": "Tesla and SpaceX end talks over merger",
+      "story_url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+      "updated_at": "2026-12-07T17:07:55Z"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "insane_dreamer"
+        },
+        "comment_text": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "It's really not looking good for <em>Tesla</em>. The merger was the best thing that could happen to it by folding its shaky future built mostly on promises into SpaceX's quite promising future built on an actual growing business.<p>What does <em>Tesla</em> have now?<p>- Cars: Yes, by far the most profitable EV maker, but it's valued at 10x car makers so this is not the way.<p>- Robotaxis: Even if <em>Tesla</em> manages to take over every single rideshare it would become what? Uber + Lyft? <em>Tesla</em>'s market cap is 10x Uber. And that's not counting the regulatory headwinds it will face in many markets. As for private Robotaxis: Nice, but niche. If EVs haven't been selling because of range anxiety, EVs that are geographically restricted and have no manual overrides are going to have a much harder time.<p>- Robots: The Chinese will be able to undercut <em>Tesla</em> on both price and maybe even technology. But more importantly, people aren't ready for robots -- not in large numbers anyway.<p>So investors have to keep waiting for a future that _may_ come, but is literally decades away and full of uncertainty. That's a tough pill, and if it weren't for the Elon Reality Distortion Field, <em>Tesla</em>'s share price would have collapsed."
+        },
+        "story_title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> and SpaceX end talks over merger"
+        },
+        "story_url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2"
+        }
+      },
+      "_tags": [
+        "comment",
+        "author_insane_dreamer",
+        "story_50794287"
+      ],
+      "author": "insane_dreamer",
+      "comment_text": "It&#x27;s really not looking good for Tesla. The merger was the best thing that could happen to it by folding its shaky future built mostly on promises into SpaceX&#x27;s quite promising future built on an actual growing business.<p>What does Tesla have now?<p>- Cars: Yes, by far the most profitable EV maker, but it&#x27;s valued at 10x car makers so this is not the way.<p>- Robotaxis: Even if Tesla manages to take over every single rideshare it would become what? Uber + Lyft? Tesla&#x27;s market cap is 10x Uber. And that&#x27;s not counting the regulatory headwinds it will face in many markets. As for private Robotaxis: Nice, but niche. If EVs haven&#x27;t been selling because of range anxiety, EVs that are geographically restricted and have no manual overrides are going to have a much harder time.<p>- Robots: The Chinese will be able to undercut Tesla on both price and maybe even technology. But more importantly, people aren&#x27;t ready for robots -- not in large numbers anyway.<p>So investors have to keep waiting for a future that _may_ come, but is literally decades away and full of uncertainty. That&#x27;s a tough pill, and if it weren&#x27;t for the Elon Reality Distortion Field, Tesla&#x27;s share price would have collapsed.",
+      "created_at": "2026-12-07T16:56:52Z",
+      "created_at_i": 1796662612,
+      "objectID": "50797476",
+      "parent_id": 50794287,
+      "story_id": 50794287,
+      "story_title": "Tesla and SpaceX end talks over merger",
+      "story_url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+      "updated_at": "2026-12-07T17:20:54Z"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "iknowstuff"
+        },
+        "comment_text": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "You're asleep at the wheel my dude <a href=\"https://www.tesla.com/robotaxi\" rel=\"nofollow\">https://www.<em>tesla</em>.com/robotaxi</a>"
+        },
+        "story_title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> and SpaceX end talks over merger"
+        },
+        "story_url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2"
+        }
+      },
+      "_tags": [
+        "comment",
+        "author_iknowstuff",
+        "story_50794287"
+      ],
+      "author": "iknowstuff",
+      "comment_text": "You&#x27;re asleep at the wheel my dude <a href=\"https:&#x2F;&#x2F;www.tesla.com&#x2F;robotaxi\" rel=\"nofollow\">https:&#x2F;&#x2F;www.tesla.com&#x2F;robotaxi</a>",
+      "created_at": "2026-12-07T16:55:31Z",
+      "created_at_i": 1796662531,
+      "objectID": "50797458",
+      "parent_id": 50797304,
+      "story_id": 50794287,
+      "story_title": "Tesla and SpaceX end talks over merger",
+      "story_url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+      "updated_at": "2026-12-07T17:20:40Z"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "AbstractH24"
+        },
+        "comment_text": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "So the merger is more certain now than ever, right?<p>Just need to lower the valuation of <em>Tesla</em>"
+        },
+        "story_title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> and SpaceX end talks over merger"
+        },
+        "story_url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2"
+        }
+      },
+      "_tags": [
+        "comment",
+        "author_AbstractH24",
+        "story_50794287"
+      ],
+      "author": "AbstractH24",
+      "comment_text": "So the merger is more certain now than ever, right?<p>Just need to lower the valuation of Tesla",
+      "created_at": "2026-12-07T16:52:19Z",
+      "created_at_i": 1796662339,
+      "objectID": "50797421",
+      "parent_id": 50794287,
+      "story_id": 50794287,
+      "story_title": "Tesla and SpaceX end talks over merger",
+      "story_url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+      "updated_at": "2026-12-07T16:56:00Z"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "dpz"
+        },
+        "comment_text": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "The other comment addressed the popularity<p>It has also been leading in assisted/autonomous driving of private vehicles, which I understand is now still only rivaled by Chinese companies.<p>The Google subsidiary &quot;Waymo&quot; is way further ahead than <em>Tesla</em>."
+        },
+        "story_title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> and SpaceX end talks over merger"
+        },
+        "story_url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2"
+        }
+      },
+      "_tags": [
+        "comment",
+        "author_dpz",
+        "story_50794287"
+      ],
+      "author": "dpz",
+      "children": [
+        50797608
+      ],
+      "comment_text": "The other comment addressed the popularity<p>It has also been leading in assisted&#x2F;autonomous driving of private vehicles, which I understand is now still only rivaled by Chinese companies.<p>The Google subsidiary &quot;Waymo&quot; is way further ahead than Tesla.",
+      "created_at": "2026-12-07T16:52:04Z",
+      "created_at_i": 1796662324,
+      "objectID": "50797417",
+      "parent_id": 50796861,
+      "story_id": 50794287,
+      "story_title": "Tesla and SpaceX end talks over merger",
+      "story_url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+      "updated_at": "2026-12-07T17:09:24Z"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "rdtsc"
+        },
+        "comment_text": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "And from SpaceX point of view, they likely see Starship and low cost to orbit as exciting new prospects while <em>Tesla</em>'s market is mainly protected by the US tariff/regulatory framework against Chinese car makers<p>In other words from &quot;mars and lunar bases&quot; to &quot;compete with BYD&quot; just doesn't seem appealing."
+        },
+        "story_title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> and SpaceX end talks over blockbuster merger"
+        },
+        "story_url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2"
+        }
+      },
+      "_tags": [
+        "comment",
+        "author_rdtsc",
+        "story_50794287"
+      ],
+      "author": "rdtsc",
+      "comment_text": "And from SpaceX point of view, they likely see Starship and low cost to orbit as exciting new prospects while Tesla&#x27;s market is mainly protected by the US tariff&#x2F;regulatory framework against Chinese car makers<p>In other words from &quot;mars and lunar bases&quot; to &quot;compete with BYD&quot; just doesn&#x27;t seem appealing.",
+      "created_at": "2026-12-07T16:46:40Z",
+      "created_at_i": 1796662000,
+      "objectID": "50797350",
+      "parent_id": 50795258,
+      "story_id": 50794287,
+      "story_title": "Tesla and SpaceX end talks over blockbuster merger",
+      "story_url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+      "updated_at": "2026-12-07T16:47:47Z"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "joering2"
+        },
+        "comment_text": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "It has nothing to do with any businesses, it only has to do for how long the board (here: Musk himself) is allowed to lie and get away with it. After 20 years of praising robotaxis and FSD there is no much more room to lie about futuristic goals of <em>Tesla</em>. Meanwhile with SpaceX, the sky is the limit. Musk can pick any Star or planet in our Galaxy and say &quot;by 2055 we plan to be on planet X.45928&quot;, and stock will presumably go up. The deal merger cancellation is direct result of Blue Tsunami. Now instead of continuing lawless bonanza, he is busy at shredders and practicing &quot;I don't recall, Senator&quot; with top-paid lawyers."
+        },
+        "story_title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> and SpaceX end talks over blockbuster merger"
+        },
+        "story_url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2"
+        }
+      },
+      "_tags": [
+        "comment",
+        "author_joering2",
+        "story_50794287"
+      ],
+      "author": "joering2",
+      "comment_text": "It has nothing to do with any businesses, it only has to do for how long the board (here: Musk himself) is allowed to lie and get away with it. After 20 years of praising robotaxis and FSD there is no much more room to lie about futuristic goals of Tesla. Meanwhile with SpaceX, the sky is the limit. Musk can pick any Star or planet in our Galaxy and say &quot;by 2055 we plan to be on planet X.45928&quot;, and stock will presumably go up. The deal merger cancellation is direct result of Blue Tsunami. Now instead of continuing lawless bonanza, he is busy at shredders and practicing &quot;I don&#x27;t recall, Senator&quot; with top-paid lawyers.",
+      "created_at": "2026-12-07T16:45:01Z",
+      "created_at_i": 1796661901,
+      "objectID": "50797330",
+      "parent_id": 50795777,
+      "story_id": 50794287,
+      "story_title": "Tesla and SpaceX end talks over blockbuster merger",
+      "story_url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+      "updated_at": "2026-12-07T16:47:31Z"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "locknitpicker"
+        },
+        "comment_text": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "&gt; It would be justifiable if someone were to argue that <em>Tesla</em>'s autonomous driving software was (...)<p><em>Tesla</em>'s &quot;autonomous driving&quot; doesn't even qualify as self-driving. In Europe <em>Tesla</em> was forced to call the feature &quot;assisted driving&quot; because in Europe's legal classification it could only qualify for Level2 out of 4 levels.<p>Meanwhile Wayne is level 4 self-driving, and the likes of BMW and Honda have level3 automated driving."
+        },
+        "story_title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> and SpaceX end talks over merger"
+        },
+        "story_url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2"
+        }
+      },
+      "_tags": [
+        "comment",
+        "author_locknitpicker",
+        "story_50794287"
+      ],
+      "author": "locknitpicker",
+      "children": [
+        50797547,
+        50797458
+      ],
+      "comment_text": "&gt; It would be justifiable if someone were to argue that Tesla&#x27;s autonomous driving software was (...)<p>Tesla&#x27;s &quot;autonomous driving&quot; doesn&#x27;t even qualify as self-driving. In Europe Tesla was forced to call the feature &quot;assisted driving&quot; because in Europe&#x27;s legal classification it could only qualify for Level2 out of 4 levels.<p>Meanwhile Wayne is level 4 self-driving, and the likes of BMW and Honda have level3 automated driving.",
+      "created_at": "2026-12-07T16:43:29Z",
+      "created_at_i": 1796661809,
+      "objectID": "50797304",
+      "parent_id": 50796109,
+      "story_id": 50794287,
+      "story_title": "Tesla and SpaceX end talks over merger",
+      "story_url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+      "updated_at": "2026-12-07T17:04:40Z"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "next_xibalba"
+        },
+        "comment_text": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "It depends on the bylaws of the company. The shareholder who sued <em>Tesla</em> over Elon Musk's 2018 compensation package owned nine shares of <em>Tesla</em> stock."
+        },
+        "story_title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> and SpaceX end talks over merger"
+        },
+        "story_url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2"
+        }
+      },
+      "_tags": [
+        "comment",
+        "author_next_xibalba",
+        "story_50794287"
+      ],
+      "author": "next_xibalba",
+      "comment_text": "It depends on the bylaws of the company. The shareholder who sued Tesla over Elon Musk&#x27;s 2018 compensation package owned nine shares of Tesla stock.",
+      "created_at": "2026-12-07T16:42:10Z",
+      "created_at_i": 1796661730,
+      "objectID": "50797289",
+      "parent_id": 50797172,
+      "story_id": 50794287,
+      "story_title": "Tesla and SpaceX end talks over merger",
+      "story_url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+      "updated_at": "2026-12-07T17:12:27Z"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "hn_submit"
+        },
+        "comment_text": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "I think Musk had some unacceptable demands for the takeover, which would mostly benefit him and no one else. Also, he'd get complete control over both companies and a board which consisted of yay-sayers and accomplices. I'm betting that went a little bit too far for the <em>Tesla</em> board, who also have other shareholders to look after.<p>But me thinks this won't be the end of it. Musk will return with a better offer, probably more money for the <em>Tesla</em> shareholders."
+        },
+        "story_title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> and SpaceX end talks over merger"
+        },
+        "story_url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2"
+        }
+      },
+      "_tags": [
+        "comment",
+        "author_hn_submit",
+        "story_50794287"
+      ],
+      "author": "hn_submit",
+      "comment_text": "I think Musk had some unacceptable demands for the takeover, which would mostly benefit him and no one else. Also, he&#x27;d get complete control over both companies and a board which consisted of yay-sayers and accomplices. I&#x27;m betting that went a little bit too far for the Tesla board, who also have other shareholders to look after.<p>But me thinks this won&#x27;t be the end of it. Musk will return with a better offer, probably more money for the Tesla shareholders.",
+      "created_at": "2026-12-07T16:41:18Z",
+      "created_at_i": 1796661678,
+      "objectID": "50797280",
+      "parent_id": 50794977,
+      "story_id": 50794287,
+      "story_title": "Tesla and SpaceX end talks over merger",
+      "story_url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+      "updated_at": "2026-12-07T16:58:55Z"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "next_xibalba"
+        },
+        "comment_text": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "...At the approval of <em>Tesla</em> shareholders in a shareholder vote."
+        },
+        "story_title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> and SpaceX end talks over merger"
+        },
+        "story_url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2"
+        }
+      },
+      "_tags": [
+        "comment",
+        "author_next_xibalba",
+        "story_50794287"
+      ],
+      "author": "next_xibalba",
+      "children": [
+        50797566
+      ],
+      "comment_text": "...At the approval of Tesla shareholders in a shareholder vote.",
+      "created_at": "2026-12-07T16:40:55Z",
+      "created_at_i": 1796661655,
+      "objectID": "50797276",
+      "parent_id": 50797160,
+      "story_id": 50794287,
+      "story_title": "Tesla and SpaceX end talks over merger",
+      "story_url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+      "updated_at": "2026-12-07T17:18:26Z"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "jcranmer"
+        },
+        "comment_text": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "&gt; Apparently during last weeks shareholder call Musk stated that he would be surprised should unsupervised self driving not work everywhere on Earth next year.<p>He stated back in 2016 that he expected <em>Tesla</em> to drive itself coast-to-coast by the end of 2017, which means he's been saying full self-driving within a year for over a decade at this point. To give Musk zero credibility on his predictions for self-driving would still be too much credibility."
+        },
+        "story_title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> and SpaceX end talks over blockbuster merger"
+        },
+        "story_url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2"
+        }
+      },
+      "_tags": [
+        "comment",
+        "author_jcranmer",
+        "story_50794287"
+      ],
+      "author": "jcranmer",
+      "comment_text": "&gt; Apparently during last weeks shareholder call Musk stated that he would be surprised should unsupervised self driving not work everywhere on Earth next year.<p>He stated back in 2016 that he expected Tesla to drive itself coast-to-coast by the end of 2017, which means he&#x27;s been saying full self-driving within a year for over a decade at this point. To give Musk zero credibility on his predictions for self-driving would still be too much credibility.",
+      "created_at": "2026-12-07T16:36:47Z",
+      "created_at_i": 1796661407,
+      "objectID": "50797232",
+      "parent_id": 50796739,
+      "story_id": 50794287,
+      "story_title": "Tesla and SpaceX end talks over blockbuster merger",
+      "story_url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+      "updated_at": "2026-12-07T16:42:18Z"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "jcranmer"
+        },
+        "comment_text": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "Yes. In fact, one of those companies is <em>Tesla</em>, which is why Musk switched <em>Tesla</em>'s incorporation from Delaware to Texas."
+        },
+        "story_title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> and SpaceX end talks over merger"
+        },
+        "story_url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2"
+        }
+      },
+      "_tags": [
+        "comment",
+        "author_jcranmer",
+        "story_50794287"
+      ],
+      "author": "jcranmer",
+      "children": [
+        50797276
+      ],
+      "comment_text": "Yes. In fact, one of those companies is Tesla, which is why Musk switched Tesla&#x27;s incorporation from Delaware to Texas.",
+      "created_at": "2026-12-07T16:30:00Z",
+      "created_at_i": 1796661000,
+      "objectID": "50797160",
+      "parent_id": 50796617,
+      "story_id": 50794287,
+      "story_title": "Tesla and SpaceX end talks over merger",
+      "story_url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+      "updated_at": "2026-12-07T17:18:26Z"
+    }
+  ],
+  "hitsPerPage": 20,
+  "nbHits": 153385,
+  "nbPages": 50,
+  "page": 0,
+  "params": "query=tesla&tags=comment&hitsPerPage=20&advancedSyntax=true&analyticsTags=backend",
+  "processingTimeMS": 25,
+  "processingTimingsMS": {
+    "_request": {
+      "queue": 244,
+      "roundTrip": 24
+    },
+    "afterFetch": {
+      "format": {
+        "highlighting": 1,
+        "total": 1
+      }
+    },
+    "fetch": {
+      "query": 6,
+      "scanning": 17,
+      "total": 24
+    },
+    "total": 25
+  },
+  "query": "tesla",
+  "serverTimeMS": 271
+}
