@@ -1,0 +1,29 @@
+# Mediu virtual
+.venv/
+venv/
+
+# Secrete și configurare locală
+.env
+
+# Fișiere generate de Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Notebook-uri
+.ipynb_checkpoints/
+
+# Bază de date locală
+*.db
+*.sqlite3
+
+# IDE
+.idea/
+.vscode/
+
+# Frontend (pentru partea de React de mai târziu)
+node_modules/
+dist/
+
+# Sistem
+.DS_Store
