@@ -62,6 +62,7 @@ class PipelineRun(Base):
     inserted: Mapped[int | None] = mapped_column(Integer)
     error: Mapped[str | None] = mapped_column(Text)
     
-engine = create_engine("sqlite:///:memory:", echo=True)
-Base.metadata.create_all(engine)
+if __name__ == "__main__":
+    engine = create_engine("sqlite:///:memory:", echo=True)
+    Base.metadata.create_all(engine)
     
