@@ -2,8 +2,9 @@ import time
 from datetime import datetime, timezone
 
 import feedparser
+import requests
 
-from app.ingestion.base import RawItem
+from app.ingestion.base import RawItem, BaseSource
 
 
 def strip_publisher(title: str, publisher: str) -> str:
@@ -53,3 +54,36 @@ def parse_feed(xml_txt: str) -> list[RawItem]:
         ))
 
     return items
+
+
+class RssNewsSource(BaseSource):
+    name = "google_news"
+
+    def download(self, keyword: str) -> str:
+        params = {"q": keyword,
+                  "hl": "en-US",
+                  "gl": "US",
+                  "ceid": "US:en",
+                  }
+        response = requests.get(
+            url="https://news.google.com/rss/search",
+            params=params,
+            timeout=10
+        )
+
+        response.raise_for_status()
+
+        return response.text
+
+
+    def fetch(self, keyword: str, since: datetime) -> list[RawItem]:
+        xml_text = self.download(keyword)
+
+        parsed = parse_feed(xml_text)
+
+        items = []
+        for item in parsed:
+            if item.published_at > since:
+                items.append(item)
+
+        return items

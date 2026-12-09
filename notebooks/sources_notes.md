@@ -22,6 +22,8 @@ Fixtures: `tests/fixtures/google_news_sample.xml`, `tests/fixtures/hn_stories_sa
 - **`summary` is an HTML `<ol>` of related headlines from other outlets** (Reuters, WSJ, Axios, CNN, CNBC...), not the article body. Using it as text would mix several articles into one.
 - **No article text is available, only the headline.** Sentiment for news is computed on the title.
 - Every title ends with `" - <Publisher>"`. Strip it by checking the suffix against `entry.source.title`, not by splitting on the last `" - "`.
+- Some publishers end the title with a tagline instead of their source name (e.g. source `WHDH`, title ending in `" - Boston News, Weather, Sports"`), so `strip_publisher` leaves the suffix in place. Rare; accepted, not worth a more aggressive strip that could cut real titles containing `" - "`.
+- Search results can include items whose title does not contain the keyword (e.g. "Stocks making the biggest moves midday: Sandisk, CrowdStrike..." for "tesla"); the match is probably in the article text, which the feed does not give us. Same relevance issue as Hacker News, so the keyword filter should live in the pipeline, for all sources.
 - `entry.source` is a dict: `{'href': 'https://www.reuters.com', 'title': 'Reuters'}`. `entry.get('author')` is `None`.
 - `published_parsed` is a `time.struct_time` in UTC; convert with `calendar.timegm` or `datetime(*t[:6], tzinfo=timezone.utc)`.
 - The same story appears from several publishers with different ids. Not technical duplicates, kept.
