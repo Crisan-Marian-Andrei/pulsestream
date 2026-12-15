@@ -1,0 +1,204 @@
+from datetime import datetime
+
+import pytest
+from sqlalchemy import create_engine, select
+from sqlalchemy.orm import Session
+
+from app.db.models import Base, Document, PipelineRun, Sentiment
+from app.db.repositories import (
+    DocumentRepository,
+    KeywordRepository,
+    PipelineRunRepository,
+    SentimentRepository,
+    StatsRepository,
+)
+
+
+@pytest.fixture
+def session():
+    engine = create_engine("sqlite:///:memory:")
+    Base.metadata.create_all(engine)
+    with Session(engine) as s:
+        yield s
+        
+def test_add_keyword(session):
+    repo = KeywordRepository(session)
+    keyword = repo.add("test", 2)
+    assert keyword.id is not None
+    assert keyword.term == "test"
+    assert keyword.interval_minutes == 2
+    assert len(repo.list_all()) == 1
+
+def make_item(keyword_id, external_id, content):
+    return {
+        "keyword_id": keyword_id,
+        "source": "reddit",
+        "external_id": external_id,
+        "content": content,
+        "url": "http://example.com",
+        "published_at": datetime(2026, 1, 1),
+    }
+
+def test_add_many_skips_duplicates(session):
+    keyword = KeywordRepository(session).add("test", 2)
+    repo = DocumentRepository(session)
+    items = [
+        make_item(keyword.id, "1", "text a"),
+        make_item(keyword.id, "2", "text b"),
+        make_item(keyword.id, "2", "text c")
+    ]
+    assert repo.add_many(items) == 2
+    assert len(session.scalars(select(Document)).all()) == 2
+    
+def test_add_many_skips_same_content(session):
+    keyword = KeywordRepository(session).add("test", 2)
+    repo = DocumentRepository(session)
+    items = [
+        make_item(keyword.id, "1", "text a"),
+        make_item(keyword.id, "2", "text a"),
+    ]
+    assert repo.add_many(items) == 1
+    assert len(session.scalars(select(Document)).all()) == 1
+    
+def test_sentiment_add_many(session):
+    keyword = KeywordRepository(session).add("test", 2)
+    DocumentRepository(session).add_many([make_item(keyword.id, "1", "text a")])
+    doc = session.scalars(select(Document)).first()
+    repo = SentimentRepository(session)
+
+    result = {
+        "document_id": doc.id,
+        "model_name": "m1",
+        "label": "positive",
+        "confidence": 0.9,
+        "probs": {"positive": 0.9, "neutral": 0.07, "negative": 0.03},
+    }
+    assert repo.add_many([result]) == 1
+    assert repo.add_many([result]) == 0
+    assert len(session.scalars(select(Sentiment)).all()) == 1
+
+def test_get_unscored(session):
+    keyword = KeywordRepository(session).add("test", 2)
+    repo = DocumentRepository(session)
+    repo.add_many([make_item(keyword.id, "1", "text a"), make_item(keyword.id, "2", "text b")])
+    docs = session.scalars(select(Document)).all()
+    doc1 = docs[0]
+    doc2 = docs[1]
+    sentiment = {
+        "document_id": doc1.id,
+        "model_name": "m1",
+        "label": "positive",
+        "confidence": 0.9,
+        "probs": {"positive": 0.9, "neutral": 0.07, "negative": 0.03},
+    }
+    SentimentRepository(session).add_many([sentiment])
+
+    result = repo.get_unscored("m1")
+    assert len(result) == 1
+    assert result[0][0] == doc2.id
+    assert result[0][1] == "text b"
+
+    result = repo.get_unscored("m2")
+    assert len(result) == 2
+
+    result = repo.get_unscored("m2", limit=1)
+    assert len(result) == 1
+
+
+def test_pipeline_run_in_progress(session):
+    keyword = KeywordRepository(session).add("test", 2)
+    repo = PipelineRunRepository(session)
+    run_id = repo.start_run(keyword.id)
+    run = session.get(PipelineRun, run_id)
+    assert run.started_at is not None
+    assert run.finished_at is None
+
+
+def test_pipeline_run_success(session):
+    keyword = KeywordRepository(session).add("test", 2)
+    repo = PipelineRunRepository(session)
+    run_id = repo.start_run(keyword.id)
+    repo.finish_run(run_id, 10, 7)
+    run = session.get(PipelineRun, run_id)
+    assert run.finished_at is not None
+    assert run.fetched == 10
+    assert run.inserted == 7
+    assert run.error is None
+
+
+def test_pipeline_run_failed(session):
+    keyword = KeywordRepository(session).add("test", 2)
+    repo = PipelineRunRepository(session)
+    run_id = repo.start_run(keyword.id)
+    repo.finish_run(run_id, 0, 0, error="timeout")
+    run = session.get(PipelineRun, run_id)
+    assert run.finished_at is not None
+    assert run.error == "timeout"
+
+
+def make_doc(keyword_id, external_id, content, published_at):
+    item = make_item(keyword_id, external_id, content)
+    item["published_at"] = published_at
+    return item
+
+
+def make_sentiment(document_id, model_name, label, confidence, positive, neutral, negative):
+    return {
+        "document_id": document_id,
+        "model_name": model_name,
+        "label": label,
+        "confidence": confidence,
+        "probs": {"positive": positive, "neutral": neutral, "negative": negative},
+    }
+
+
+def stats_data(session):
+    kw1 = KeywordRepository(session).add("kw1", 2)
+    kw2 = KeywordRepository(session).add("kw2", 2)
+    DocumentRepository(session).add_many([
+        make_doc(kw1.id, "1", "doc 1", datetime(2026, 1, 1, 10, 0)),
+        make_doc(kw1.id, "2", "doc 2", datetime(2026, 1, 1, 18, 0)),
+        make_doc(kw1.id, "3", "doc 3", datetime(2026, 1, 2, 9, 0)),
+        make_doc(kw1.id, "4", "doc 4", datetime(2026, 1, 2, 12, 0)),
+        make_doc(kw2.id, "5", "doc 5", datetime(2026, 1, 1, 11, 0)),
+    ])
+    d1, d2, d3, d4, d5 = session.scalars(select(Document).order_by(Document.id)).all()
+    SentimentRepository(session).add_many([
+        make_sentiment(d1.id, "m1", "positive", 0.8, 0.8, 0.1, 0.1),
+        make_sentiment(d2.id, "m1", "negative", 0.7, 0.1, 0.2, 0.7),
+        make_sentiment(d3.id, "m1", "positive", 0.9, 0.9, 0.05, 0.05),
+        make_sentiment(d4.id, "m1", "neutral", 0.6, 0.2, 0.6, 0.2),
+        # noise: other model / other keyword, must be ignored
+        make_sentiment(d1.id, "m2", "negative", 0.99, 0.0, 0.01, 0.99),
+        make_sentiment(d5.id, "m1", "positive", 0.95, 0.95, 0.05, 0.0),
+    ])
+    return kw1, d1, d3
+
+
+def test_daily_sentiment(session):
+    kw1, d1, d3 = stats_data(session)
+    result = StatsRepository(session).daily_sentiment(kw1.id, "m1")
+    # (0.7 - 0.6) / 2 and (0.85 + 0.0) / 2
+    assert len(result) == 2
+    assert str(result[0].day) == "2026-01-01"
+    assert result[0].score == pytest.approx(0.05)
+    assert str(result[1].day) == "2026-01-02"
+    assert result[1].score == pytest.approx(0.425)
+
+
+def test_label_distribution(session):
+    kw1, d1, d3 = stats_data(session)
+    result = StatsRepository(session).label_distribution(kw1.id, "m1")
+    assert [(r.label, r.count) for r in result] == [
+        ("negative", 1),
+        ("neutral", 1),
+        ("positive", 2),
+    ]
+
+
+def test_top_mentions(session):
+    kw1, d1, d3 = stats_data(session)
+    result = StatsRepository(session).top_mentions(kw1.id, "m1", limit=2)
+    assert [r.id for r in result] == [d3.id, d1.id]
+    assert result[0].confidence == pytest.approx(0.9)
+    assert result[1].confidence == pytest.approx(0.8)
