@@ -1,10 +1,11 @@
 import hashlib
+from datetime import datetime
 
-from sqlalchemy import select
+from sqlalchemy import and_, func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from .models import Document, Keyword
+from .models import Document, Keyword, PipelineRun, Sentiment
 
 
 class KeywordRepository:
@@ -44,3 +45,91 @@ class DocumentRepository:
                 self.session.rollback()
                 print(e)
         return added
+
+    def get_unscored(self, model_name: str, limit: int = 100):
+        query = select(Document.id, Document.content)
+        # model filter goes in ON, not WHERE, to keep docs scored by other models
+        query = query.outerjoin(Sentiment, and_(Sentiment.document_id == Document.id, Sentiment.model_name == model_name))
+        query = query.where(Sentiment.id.is_(None))
+        query = query.order_by(Document.id)
+        query = query.limit(limit)
+        result = self.session.execute(query).all()
+        rows = []
+        for row in result:
+            rows.append(row)
+        return rows
+
+class SentimentRepository:
+    def __init__(self, session: Session):
+        self.session = session
+        
+    def add_many(self, sentiments: list[dict]):
+        added = 0
+        for sentiment in sentiments:
+            item = Sentiment(document_id=sentiment["document_id"],
+                             model_name=sentiment["model_name"],
+                             label=sentiment["label"],
+                             confidence=sentiment["confidence"],
+                             positive=sentiment["probs"]["positive"],
+                             neutral=sentiment["probs"]["neutral"],
+                             negative=sentiment["probs"]["negative"])
+            try:
+                self.session.add(item)
+                self.session.commit()
+                added += 1
+            except IntegrityError as e:
+                self.session.rollback()
+                print(e)
+        return added
+
+
+class PipelineRunRepository:
+    def __init__(self, session: Session):
+        self.session = session
+
+    def start_run(self, keyword_id) -> int:
+        run = PipelineRun(keyword_id=keyword_id)
+        self.session.add(run)
+        self.session.commit()
+        return run.id
+
+    def finish_run(self, run_id, fetched, inserted, error=None):
+        run = self.session.get(PipelineRun, run_id)
+        run.finished_at = datetime.now()
+        run.fetched = fetched
+        run.inserted = inserted
+        run.error = error
+        self.session.commit()
+
+
+class StatsRepository:
+    def __init__(self, session: Session):
+        self.session = session
+
+    def daily_sentiment(self, keyword_id, model_name):
+        day = func.date(Document.published_at).label("day")
+        score = func.avg(Sentiment.positive - Sentiment.negative).label("score")
+        query = select(day, score)
+        query = query.join(Sentiment, Sentiment.document_id == Document.id)
+        query = query.where(Document.keyword_id == keyword_id, Sentiment.model_name == model_name)
+        query = query.group_by(day)
+        query = query.order_by(day)
+        return list(self.session.execute(query).all())
+
+    def label_distribution(self, keyword_id, model_name):
+        count = func.count(Sentiment.id).label("count")
+        query = select(Sentiment.label, count)
+        query = query.join(Document, Document.id == Sentiment.document_id)
+        query = query.where(Document.keyword_id == keyword_id, Sentiment.model_name == model_name)
+        query = query.group_by(Sentiment.label)
+        query = query.order_by(Sentiment.label)
+        return list(self.session.execute(query).all())
+
+    def top_mentions(self, keyword_id, model_name, limit=10):
+        query = select(Document.id, Document.title, Document.content, Document.url,
+                       Sentiment.label, Sentiment.confidence)
+        query = query.join(Sentiment, Sentiment.document_id == Document.id)
+        query = query.where(Document.keyword_id == keyword_id, Sentiment.model_name == model_name)
+        query = query.order_by(Sentiment.confidence.desc(), Document.id)
+        query = query.limit(limit)
+        return list(self.session.execute(query).all())
