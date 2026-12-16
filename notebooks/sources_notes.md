@@ -28,6 +28,7 @@ Fixtures: `tests/fixtures/google_news_sample.xml`, `tests/fixtures/hn_stories_sa
 - `published_parsed` is a `time.struct_time` in UTC; convert with `calendar.timegm` or `datetime(*t[:6], tzinfo=timezone.utc)`.
 - The same story appears from several publishers with different ids. Not technical duplicates, kept.
 - The feed's copyright line limits use to personal, non-commercial feed readers. OK for a university project; keep outlet RSS feeds (BBC, The Guardian, The Verge) as a fallback.
+- Keyword `apple` checked (2026-12-16): the first 25 of 106 results from the last 7 days were all about Apple Inc. (Mac, iOS, iPhone, CEO, Apple Watch), none about the fruit or other companies, so we keep `apple` as the search term.
  
 ## Hacker News — observations
  
