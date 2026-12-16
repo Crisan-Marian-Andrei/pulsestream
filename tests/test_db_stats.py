@@ -260,3 +260,21 @@ def test_update_interval(session):
 def test_foreign_keys_enabled():
     with engine.connect() as conn:
         assert conn.execute(text("PRAGMA foreign_keys")).scalar() == 1
+        
+def test_list_recent_runs(session):
+    kw_repo = KeywordRepository(session)
+    kw1 = kw_repo.add("tesla", 30)
+    kw2 = kw_repo.add("nvidia", 30)
+    repo = PipelineRunRepository(session)
+
+    run1 = repo.start_run(kw1.id)
+    repo.finish_run(run1, fetched=10, inserted=4)             # success
+    run2 = repo.start_run(kw1.id)
+    repo.finish_run(run2, fetched=0, inserted=0, error="timeout")  # failed
+    repo.start_run(kw1.id)                                    # running
+    repo.start_run(kw2.id)                                    # alt keyword
+
+    rows = repo.list_recent(term="tesla")
+    assert [r["status"] for r in rows] == ["running", "failed", "success"]
+    assert all(r["term"] == "tesla" for r in rows)
+    assert len(repo.list_recent(limit=2)) == 2
