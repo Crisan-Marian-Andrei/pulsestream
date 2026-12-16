@@ -3,6 +3,9 @@ from datetime import datetime
 from app.preprocessing.cleaner import clean_text, detect_language
 
 
+MIN_WORDS_FOR_LANG = 6
+
+
 def to_document(item, keyword_id, content):
     return {
         "keyword_id": keyword_id,
@@ -41,7 +44,7 @@ class Pipeline:
                     keyword.lower() not in content.lower():
                     continue
 
-                if detect_language(content) not in ["en", "unknown"]:
+                if len(content.split()) >= MIN_WORDS_FOR_LANG and detect_language(content) not in ["en", "unknown"]:
                     continue
 
                 documents.append(to_document(item, keyword_id, content))
