@@ -1,3 +1,4 @@
+import logging
 from datetime import datetime
 
 import pytest
@@ -336,3 +337,13 @@ def test_top_mentions(session):
     seed_stats(session)
     rows = StatsRepository(session).top_mentions("m1", "positive", limit=2, term="tesla")
     assert [r["content"] for r in rows] == ["c", "d"]
+
+
+def test_add_many_does_not_print_duplicates(session, capsys, caplog):
+    kw = KeywordRepository(session).add("test", 30)
+    repo = DocumentRepository(session)
+    items = [make_item(kw.id, "1", "a"), make_item(kw.id, "1", "b")]   # al doilea e duplicat
+    with caplog.at_level(logging.INFO):
+        assert repo.add_many(items) == 1
+    assert capsys.readouterr().out == ""
+    assert "1 din 2" in caplog.text
