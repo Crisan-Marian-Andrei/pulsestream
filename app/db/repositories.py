@@ -74,6 +74,59 @@ class DocumentRepository:
             rows.append(row)
         return rows
     
+    def _mentions_query(self, columns, model_name, term, label, source, date_from, date_to):
+        query = (
+            select(*columns)
+            .select_from(Document)
+            .join(Sentiment, and_(Sentiment.document_id == Document.id, Sentiment.model_name == model_name))
+            .join(Keyword, Keyword.id == Document.keyword_id)
+        )
+        
+        if term is not None:
+            query = query.where(Keyword.term == term)
+        if label is not None:
+            query = query.where(Sentiment.label == label)
+        if source is not None:
+            query = query.where(Document.source == source)
+        if date_from is not None:
+            query = query.where(Document.published_at >= date_from)
+        if date_to is not None:
+            query = query.where(Document.published_at < date_to)
+        return query
+    
+    def list_mentions(self, model_name, term=None, label=None, source=None, date_from=None, date_to=None, limit=20, offset=0) -> list[dict]:
+        query = self._mentions_query(
+            (Document, Sentiment, Keyword.term),
+            model_name, term, label, source, date_from, date_to,
+        )
+        query = query.order_by(Document.published_at.desc(), Document.id.desc())
+        query = query.limit(limit).offset(offset)
+        
+        results = []
+        for doc, sentiment, keyword_term in self.session.execute(query).all():
+            results.append({
+                "id": doc.id,
+                "term": keyword_term,
+                "source": doc.source,
+                "title": doc.title,
+                "content": doc.content,
+                "url": doc.url,
+                "author": doc.author,
+                "published_at": doc.published_at,
+                "label": sentiment.label,
+                "confidence": sentiment.confidence,
+                "model": sentiment.model_name,
+            })
+        return results
+    
+    def count_mentions(self, model_name, term=None, label=None, source=None, date_from=None, date_to=None) -> int:
+        query = self._mentions_query(
+            (func.count(Document.id),),
+            model_name, term, label, source, date_from, date_to,
+        )
+        return self.session.execute(query).scalar_one()
+            
+    
 
 class SentimentRepository:
     def __init__(self, session: Session):

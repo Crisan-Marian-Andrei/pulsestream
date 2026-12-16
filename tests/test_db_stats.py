@@ -30,14 +30,15 @@ def test_add_keyword(session):
     assert keyword.interval_minutes == 2
     assert len(repo.list_all()) == 1
 
-def make_item(keyword_id, external_id, content):
+def make_item(keyword_id, external_id, content,
+              published_at=datetime(2026, 1, 1), source="reddit"):
     return {
         "keyword_id": keyword_id,
-        "source": "reddit",
+        "source": source,
         "external_id": external_id,
         "content": content,
         "url": "http://example.com",
-        "published_at": datetime(2026, 1, 1),
+        "published_at": published_at,
     }
 
 def test_add_many_skips_duplicates(session):
@@ -278,3 +279,43 @@ def test_list_recent_runs(session):
     assert [r["status"] for r in rows] == ["running", "failed", "success"]
     assert all(r["term"] == "tesla" for r in rows)
     assert len(repo.list_recent(limit=2)) == 2
+
+
+def make_scored(session, keyword_id, ext, content, day, label, model="m1"):
+    DocumentRepository(session).add_many(
+        [make_item(keyword_id, ext, content, published_at=datetime(2026, 1, day))]
+    )
+    doc = session.scalars(select(Document).where(Document.external_id == ext)).one()
+    probs = {"positive": 0.1, "neutral": 0.1, "negative": 0.1}
+    probs[label] = 0.8
+    SentimentRepository(session).add_many([{
+        "document_id": doc.id, "model_name": model, "label": label,
+        "confidence": 0.8, "probs": probs,
+    }])
+
+
+def test_list_mentions(session):
+    kw_repo = KeywordRepository(session)
+    kw1 = kw_repo.add("tesla", 30)
+    kw2 = kw_repo.add("nvidia", 30)
+    make_scored(session, kw1.id, "1", "a", 1, "positive")
+    make_scored(session, kw1.id, "2", "b", 2, "negative")
+    make_scored(session, kw1.id, "3", "c", 3, "positive")
+    make_scored(session, kw2.id, "4", "d", 4, "positive")            # alt keyword
+    make_scored(session, kw1.id, "5", "e", 5, "positive", model="m2")  # alt model
+
+    repo = DocumentRepository(session)
+
+    rows = repo.list_mentions("m1", term="tesla")
+    assert [r["content"] for r in rows] == ["c", "b", "a"]    # cele mai noi primele
+    assert repo.count_mentions("m1", term="tesla") == 3
+
+    rows = repo.list_mentions("m1", term="tesla", label="positive")
+    assert [r["content"] for r in rows] == ["c", "a"]
+
+    rows = repo.list_mentions("m1", term="tesla", limit=2, offset=1)
+    assert [r["content"] for r in rows] == ["b", "a"]
+    assert repo.count_mentions("m1", term="tesla") == 3        # total nu depinde de limit
+
+    rows = repo.list_mentions("m1", term="tesla", date_from=datetime(2026, 1, 2))
+    assert [r["content"] for r in rows] == ["c", "b"]
