@@ -1,10 +1,13 @@
 import hashlib
+import logging
 
 from sqlalchemy import and_, func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from .models import Document, Keyword, PipelineRun, Sentiment, utcnow
+
+logger = logging.getLogger(__name__)
 
 
 class KeywordRepository:
@@ -46,7 +49,7 @@ class DocumentRepository:
     def __init__(self, session: Session):
         self.session = session
         
-    def add_many(self, documents: list[dict]):
+    def add_many(self, documents: list[dict]) -> int:
         added = 0
         for document in documents:
             item = Document(keyword_id=document["keyword_id"], 
@@ -64,7 +67,10 @@ class DocumentRepository:
                 added += 1
             except IntegrityError as e:
                 self.session.rollback()
-                print(e)
+                logger.debug("document respins: %s", e)
+        rejected = len(documents) - added
+        if rejected:
+            logger.info("add_many: %d din %d documente respinse (duplicate)", rejected, len(documents))
         return added
 
     def get_unscored(self, model_name: str, limit: int = 100):
@@ -141,7 +147,7 @@ class SentimentRepository:
     def __init__(self, session: Session):
         self.session = session
         
-    def add_many(self, sentiments: list[dict]):
+    def add_many(self, sentiments: list[dict]) -> int:
         added = 0
         for sentiment in sentiments:
             item = Sentiment(document_id=sentiment["document_id"],
@@ -157,7 +163,10 @@ class SentimentRepository:
                 added += 1
             except IntegrityError as e:
                 self.session.rollback()
-                print(e)
+                logger.debug("sentiment respins: %s", e)
+        rejected = len(sentiments) - added
+        if rejected:
+            logger.info("add_many: %d din %d sentimente respinse (duplicate)", rejected, len(sentiments))
         return added
 
 
