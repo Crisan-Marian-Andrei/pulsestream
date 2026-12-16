@@ -1,5 +1,7 @@
 from datetime import datetime, timedelta, timezone
 
+import requests
+
 from app.ingestion.base import RawItem
 from app.pipeline import Pipeline, to_document
 
@@ -72,6 +74,13 @@ class FakeRunRepo:
         self.finished = {"fetched": fetched, "inserted": inserted, "error": error}
 
 
+class DownSource:
+    name = "down"
+
+    def fetch(self, keyword, since):
+        raise requests.exceptions.ConnectionError("no network")
+
+
 def make_item(external_id, title, body=""):
     return RawItem(source="test", external_id=external_id, url="http://x",
                    title=title, body=body, published_at=datetime.now(timezone.utc))
@@ -124,3 +133,14 @@ def test_run_records_counts():
 
     assert summary == {"fetched": 2, "inserted": 2, "scored": 2}
     assert run_repo.finished["error"] is None
+
+
+def test_collect_skips_failing_source():
+    good = FakeSource([make_item("1", "Tesla stock rises")])
+    pipeline = Pipeline([DownSource(), good], None, None, None, None)
+
+    since = datetime.now(timezone.utc) - timedelta(days=1)
+    fetched, documents = pipeline.collect("tesla", 1, since)
+
+    assert fetched == 1
+    assert len(documents) == 1
