@@ -47,3 +47,39 @@ class Pipeline:
                 documents.append(to_document(item, keyword_id, content))
 
         return fetched, documents
+
+    def score(self, batch_size: int = 100) -> int:
+        scored = 0
+        model_name = self.analyzer.model_name
+
+        while True:
+            pairs = self.document_repo.get_unscored(model_name, batch_size)
+
+            if not pairs:
+                break
+
+            texts = []
+            for pair in pairs:
+                texts.append(pair[1])
+
+            results = self.analyzer.analyze(texts)
+            sentiments = []
+
+            for i in range(len(pairs)):
+                doc_id = pairs[i][0]
+                result = results[i]
+                sentiments.append({
+                    "document_id": doc_id,
+                    "model_name": model_name,
+                    "label": result["label"],
+                    "confidence": result["confidence"],
+                    "probs": result["probs"]
+                })
+
+            saved = self.sentiment_repo.add_many(sentiments)
+            if saved == 0:
+                break
+
+            scored += saved
+
+        return scored
