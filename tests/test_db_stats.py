@@ -60,6 +60,20 @@ def test_add_many_skips_same_content(session):
     assert repo.add_many(items) == 1
     assert len(session.scalars(select(Document)).all()) == 1
     
+def test_add_many_long_external_id(session):
+    keyword = KeywordRepository(session).add("test", 2)
+    repo = DocumentRepository(session)
+    long_id = "x" * 372
+    item = make_item(keyword.id, long_id, "text a")
+    item["published_at"] = datetime(2026, 3, 15, 12, 30)
+    assert item["published_at"].tzinfo is None
+    assert repo.add_many([item]) == 1
+    docs = session.scalars(select(Document)).all()
+    assert len(docs) == 1
+    assert docs[0].external_id == long_id
+    assert len(docs[0].external_id) == 372
+
+
 def test_sentiment_add_many(session):
     keyword = KeywordRepository(session).add("test", 2)
     DocumentRepository(session).add_many([make_item(keyword.id, "1", "text a")])

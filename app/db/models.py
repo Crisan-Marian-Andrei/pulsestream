@@ -30,12 +30,13 @@ class Document(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     keyword_id: Mapped[int] = mapped_column(ForeignKey("keywords.id"))
     source: Mapped[str] = mapped_column(String(200))
-    external_id: Mapped[str] = mapped_column(String(200))
+    external_id: Mapped[str] = mapped_column(String(512))
     content: Mapped[str] = mapped_column(Text)
     content_hash: Mapped[str] = mapped_column(String(200), unique=True)
     url: Mapped[str] = mapped_column(Text)
     title: Mapped[str | None] = mapped_column(Text)
     author: Mapped[str | None] = mapped_column(String(200))
+    # naive datetime, always in UTC
     published_at: Mapped[datetime] = mapped_column(DateTime)
     
 class Sentiment(Base):
