@@ -100,12 +100,15 @@ class DocumentRepository:
             query = query.where(Document.published_at < date_to)
         return query
     
-    def list_mentions(self, model_name, term=None, label=None, source=None, date_from=None, date_to=None, limit=20, offset=0) -> list[dict]:
+    def list_mentions(self, model_name, term=None, label=None, source=None, date_from=None, date_to=None, limit=20, offset=0, order="recent") -> list[dict]:
         query = self._mentions_query(
             (Document, Sentiment, Keyword.term),
             model_name, term, label, source, date_from, date_to,
         )
-        query = query.order_by(Document.published_at.desc(), Document.id.desc())
+        if order == "confidence":
+            query = query.order_by(Sentiment.confidence.desc(), Document.id.desc())
+        else:
+            query = query.order_by(Document.published_at.desc(), Document.id.desc())
         query = query.limit(limit).offset(offset)
         
         results = []
@@ -210,30 +213,49 @@ class StatsRepository:
     def __init__(self, session: Session):
         self.session = session
 
-    def daily_sentiment(self, keyword_id, model_name):
-        day = func.date(Document.published_at).label("day")
-        score = func.avg(Sentiment.positive - Sentiment.negative).label("score")
-        query = select(day, score)
-        query = query.join(Sentiment, Sentiment.document_id == Document.id)
-        query = query.where(Document.keyword_id == keyword_id, Sentiment.model_name == model_name)
-        query = query.group_by(day)
-        query = query.order_by(day)
-        return list(self.session.execute(query).all())
+    def _query(self, columns, model_name, term, source, date_from, date_to):
+        query = (
+            select(*columns)
+            .select_from(Document)
+            .join(Sentiment, and_(Sentiment.document_id == Document.id, Sentiment.model_name == model_name))
+            .join(Keyword, Keyword.id == Document.keyword_id)
+        )
+        if term is not None:
+            query = query.where(Keyword.term == term)
+        if source is not None:
+            query = query.where(Document.source == source)
+        if date_from is not None:
+            query = query.where(Document.published_at >= date_from)
+        if date_to is not None:
+            query = query.where(Document.published_at < date_to)
+        return query
 
-    def label_distribution(self, keyword_id, model_name):
-        count = func.count(Sentiment.id).label("count")
-        query = select(Sentiment.label, count)
-        query = query.join(Document, Document.id == Sentiment.document_id)
-        query = query.where(Document.keyword_id == keyword_id, Sentiment.model_name == model_name)
+    def timeline(self, model_name, term=None, source=None, date_from=None, date_to=None) -> list[dict]:
+        day = func.date(Document.published_at)
+        query = self._query(
+            (day.label("day"),
+            func.avg(Sentiment.positive - Sentiment.negative).label("avg_sentiment"),
+            func.count(Document.id).label("volume")),
+            model_name, term, source, date_from, date_to,
+        )
+        query = query.group_by(day).order_by(day)
+        return [
+            {"date": str(r.day), "avg_sentiment": r.avg_sentiment, "count": r.volume}
+            for r in self.session.execute(query).all()
+        ]
+        
+    def distribution(self, model_name, term=None, source=None, date_from=None, date_to=None) -> dict:
+        query = self._query(
+            (Sentiment.label, func.count(Document.id)),
+            model_name, term, source, date_from, date_to,
+        )
         query = query.group_by(Sentiment.label)
-        query = query.order_by(Sentiment.label)
-        return list(self.session.execute(query).all())
-
-    def top_mentions(self, keyword_id, model_name, limit=10):
-        query = select(Document.id, Document.title, Document.content, Document.url,
-                       Sentiment.label, Sentiment.confidence)
-        query = query.join(Sentiment, Sentiment.document_id == Document.id)
-        query = query.where(Document.keyword_id == keyword_id, Sentiment.model_name == model_name)
-        query = query.order_by(Sentiment.confidence.desc(), Document.id)
-        query = query.limit(limit)
-        return list(self.session.execute(query).all())
+        counts = {"positive": 0, "neutral": 0, "negative": 0}
+        for label, n in self.session.execute(query).all():
+            counts[label] = n
+        return {"total": sum(counts.values()), "counts": counts}
+    
+    def top_mentions(self, model_name, label, limit=5, term=None, source=None, date_from=None, date_to=None) -> list[dict]:
+        return DocumentRepository(self.session).list_mentions(
+            model_name, term=term, label=label, source=source, date_from=date_from, date_to=date_to, limit=limit, order="confidence",
+        )

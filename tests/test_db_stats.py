@@ -1,7 +1,7 @@
 from datetime import datetime
 
 import pytest
-from sqlalchemy import create_engine, select, text
+from sqlalchemy import create_engine, select, text, update
 from sqlalchemy.orm import Session
 
 from app.db.models import Base, Document, PipelineRun, Sentiment, Keyword
@@ -177,73 +177,6 @@ def test_pipeline_run_failed(session):
     assert run.error == "timeout"
 
 
-def make_doc(keyword_id, external_id, content, published_at):
-    item = make_item(keyword_id, external_id, content)
-    item["published_at"] = published_at
-    return item
-
-
-def make_sentiment(document_id, model_name, label, confidence, positive, neutral, negative):
-    return {
-        "document_id": document_id,
-        "model_name": model_name,
-        "label": label,
-        "confidence": confidence,
-        "probs": {"positive": positive, "neutral": neutral, "negative": negative},
-    }
-
-
-def stats_data(session):
-    kw1 = KeywordRepository(session).add("kw1", 2)
-    kw2 = KeywordRepository(session).add("kw2", 2)
-    DocumentRepository(session).add_many([
-        make_doc(kw1.id, "1", "doc 1", datetime(2026, 1, 1, 10, 0)),
-        make_doc(kw1.id, "2", "doc 2", datetime(2026, 1, 1, 18, 0)),
-        make_doc(kw1.id, "3", "doc 3", datetime(2026, 1, 2, 9, 0)),
-        make_doc(kw1.id, "4", "doc 4", datetime(2026, 1, 2, 12, 0)),
-        make_doc(kw2.id, "5", "doc 5", datetime(2026, 1, 1, 11, 0)),
-    ])
-    d1, d2, d3, d4, d5 = session.scalars(select(Document).order_by(Document.id)).all()
-    SentimentRepository(session).add_many([
-        make_sentiment(d1.id, "m1", "positive", 0.8, 0.8, 0.1, 0.1),
-        make_sentiment(d2.id, "m1", "negative", 0.7, 0.1, 0.2, 0.7),
-        make_sentiment(d3.id, "m1", "positive", 0.9, 0.9, 0.05, 0.05),
-        make_sentiment(d4.id, "m1", "neutral", 0.6, 0.2, 0.6, 0.2),
-        # noise: other model / other keyword, must be ignored
-        make_sentiment(d1.id, "m2", "negative", 0.99, 0.0, 0.01, 0.99),
-        make_sentiment(d5.id, "m1", "positive", 0.95, 0.95, 0.05, 0.0),
-    ])
-    return kw1, d1, d3
-
-
-def test_daily_sentiment(session):
-    kw1, d1, d3 = stats_data(session)
-    result = StatsRepository(session).daily_sentiment(kw1.id, "m1")
-    # (0.7 - 0.6) / 2 and (0.85 + 0.0) / 2
-    assert len(result) == 2
-    assert str(result[0].day) == "2026-01-01"
-    assert result[0].score == pytest.approx(0.05)
-    assert str(result[1].day) == "2026-01-02"
-    assert result[1].score == pytest.approx(0.425)
-
-
-def test_label_distribution(session):
-    kw1, d1, d3 = stats_data(session)
-    result = StatsRepository(session).label_distribution(kw1.id, "m1")
-    assert [(r.label, r.count) for r in result] == [
-        ("negative", 1),
-        ("neutral", 1),
-        ("positive", 2),
-    ]
-
-
-def test_top_mentions(session):
-    kw1, d1, d3 = stats_data(session)
-    result = StatsRepository(session).top_mentions(kw1.id, "m1", limit=2)
-    assert [r.id for r in result] == [d3.id, d1.id]
-    assert result[0].confidence == pytest.approx(0.9)
-    assert result[1].confidence == pytest.approx(0.8)
-    
 def test_delete_keyword_cascades(session):
     kw_repo = KeywordRepository(session)
     kw1 = kw_repo.add("tesla", 30)
@@ -306,16 +239,16 @@ def test_list_recent_runs(session):
     assert len(repo.list_recent(limit=2)) == 2
 
 
-def make_scored(session, keyword_id, ext, content, day, label, model="m1"):
+def make_scored(session, keyword_id, ext, content, day, label, model="m1", conf=0.8, hour=0):
     DocumentRepository(session).add_many(
-        [make_item(keyword_id, ext, content, published_at=datetime(2026, 1, day))]
+        [make_item(keyword_id, ext, content, published_at=datetime(2026, 1, day, hour))]
     )
     doc = session.scalars(select(Document).where(Document.external_id == ext)).one()
     probs = {"positive": 0.1, "neutral": 0.1, "negative": 0.1}
     probs[label] = 0.8
     SentimentRepository(session).add_many([{
         "document_id": doc.id, "model_name": model, "label": label,
-        "confidence": 0.8, "probs": probs,
+        "confidence": conf, "probs": probs,
     }])
 
 
@@ -343,3 +276,63 @@ def test_list_mentions(session):
     assert repo.count_mentions("m1", term="tesla") == 3        
     rows = repo.list_mentions("m1", term="tesla", date_from=datetime(2026, 1, 2))
     assert [r["content"] for r in rows] == ["c", "b"]
+
+
+def seed_stats(session):
+    kw_repo = KeywordRepository(session)
+    kw1 = kw_repo.add("tesla", 30)
+    kw2 = kw_repo.add("nvidia", 30)
+    make_scored(session, kw1.id, "1", "a", 1, "positive", conf=0.5, hour=10)
+    make_scored(session, kw1.id, "2", "b", 1, "negative", conf=0.6, hour=18)
+    make_scored(session, kw1.id, "3", "c", 2, "positive", conf=0.9)
+    make_scored(session, kw1.id, "4", "d", 2, "positive", conf=0.7)
+    session.execute(
+        update(Document).where(Document.external_id == "4")
+        .values(published_at=datetime(2026, 1, 2, 23, 59))
+    )                                                                  # late in day 2
+    make_scored(session, kw2.id, "5", "e", 1, "positive")              # alt keyword
+    make_scored(session, kw1.id, "6", "f", 2, "positive", model="m2")  # alt model
+    make_scored(session, kw1.id, "7", "g", 2, "neutral")               # neutral, score 0.0
+    # same document "a" also scored by m2 -> must not be double counted for m1
+    doc_a = session.scalars(select(Document).where(Document.external_id == "1")).one()
+    SentimentRepository(session).add_many([{
+        "document_id": doc_a.id, "model_name": "m2", "label": "negative",
+        "confidence": 0.8, "probs": {"positive": 0.1, "neutral": 0.1, "negative": 0.8},
+    }])
+
+
+def test_timeline(session):
+    seed_stats(session)
+    stats = StatsRepository(session)
+    rows = stats.timeline("m1", term="tesla")
+    assert [r["date"] for r in rows] == ["2026-01-01", "2026-01-02"]
+    assert [r["count"] for r in rows] == [2, 3]
+    assert rows[0]["avg_sentiment"] == pytest.approx(0.0, abs=1e-9)         # (0.7 - 0.7) / 2
+    assert rows[1]["avg_sentiment"] == pytest.approx((0.7 + 0.7 + 0.0) / 3)  # c, d, g
+    rows = stats.timeline("m1", term="tesla", date_from=datetime(2026, 1, 2))
+    assert [r["date"] for r in rows] == ["2026-01-02"]
+
+    # date_to is exclusive: only day 1 (a at 10:00, b at 18:00)
+    rows = stats.timeline("m1", term="tesla", date_to=datetime(2026, 1, 2))
+    assert [r["date"] for r in rows] == ["2026-01-01"]
+    assert [r["count"] for r in rows] == [2]
+    assert rows[0]["avg_sentiment"] == pytest.approx(0.0, abs=1e-9)
+
+    # m2: doc "a" (negative) on day 1, doc "f" (positive) on day 2
+    rows = stats.timeline("m2", term="tesla")
+    assert [r["date"] for r in rows] == ["2026-01-01", "2026-01-02"]
+    assert [r["count"] for r in rows] == [1, 1]
+    assert rows[0]["avg_sentiment"] == pytest.approx(-0.7)
+    assert rows[1]["avg_sentiment"] == pytest.approx(0.7)
+
+
+def test_distribution(session):
+    seed_stats(session)
+    result = StatsRepository(session).distribution("m1", term="tesla")
+    assert result == {"total": 5, "counts": {"positive": 3, "neutral": 1, "negative": 1}}
+
+
+def test_top_mentions(session):
+    seed_stats(session)
+    rows = StatsRepository(session).top_mentions("m1", "positive", limit=2, term="tesla")
+    assert [r["content"] for r in rows] == ["c", "d"]
