@@ -1,5 +1,7 @@
 from datetime import datetime
 
+import requests.exceptions
+
 from app.preprocessing.cleaner import clean_text, detect_language
 
 
@@ -32,7 +34,12 @@ class Pipeline:
         documents = []
 
         for source in self.sources:
-            items = source.fetch(keyword, since)
+            try:
+                items = source.fetch(keyword, since)
+            except requests.exceptions.RequestException as e:
+                print(f"Error fetching from {source.name}: {e}")
+                continue
+
             fetched += len(items)
 
             for item in items:
