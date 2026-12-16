@@ -4,7 +4,7 @@ import pytest
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 
-from app.db.models import Base, Document, PipelineRun, Sentiment
+from app.db.models import Base, Document, PipelineRun, Sentiment, Keyword
 from app.db.repositories import (
     DocumentRepository,
     KeywordRepository,
@@ -216,3 +216,43 @@ def test_top_mentions(session):
     assert [r.id for r in result] == [d3.id, d1.id]
     assert result[0].confidence == pytest.approx(0.9)
     assert result[1].confidence == pytest.approx(0.8)
+    
+def test_delete_keyword_cascades(session):
+    kw_repo = KeywordRepository(session)
+    kw1 = kw_repo.add("tesla", 30)
+    kw2 = kw_repo.add("nvidia", 30)
+    
+    DocumentRepository(session).add_many([
+        make_item(kw1.id, "1", "aaaaa"),
+        make_item(kw2.id, "2", "bbbb")
+    ])
+    
+    doc1 = session.scalars(select(Document).where(Document.keyword_id == kw1.id)).first()
+    SentimentRepository(session).add_many([{
+        "document_id": doc1.id,
+        "model_name": "m1",
+        "label": "positive",
+        "confidence": 0.9,
+        "probs": {"positive": 0.9, "neutral": 0.07, "negative": 0.03},
+    }])
+    PipelineRunRepository(session).start_run(kw1.id)
+    
+    assert kw_repo.delete(kw1.id)
+    
+    assert len(session.scalars(select(Keyword)).all()) == 1
+    assert len(session.scalars(select(Document)).all()) == 1
+    assert len(session.scalars(select(Sentiment)).all()) == 0
+    assert len(session.scalars(select(PipelineRun)).all()) == 0
+    
+def test_delete_and_update_missing_keyword(session):
+    repo = KeywordRepository(session)
+    assert repo.delete(9999) is False
+    assert repo.update_interval(9999, 10) is False
+
+def test_update_interval(session):
+    repo = KeywordRepository(session)
+    kw = repo.add("tesla", 30)
+    repo.update_interval(kw.id, 10)
+    session.rollback()
+    assert session.get(Keyword, kw.id).interval_minutes == 10
+    
