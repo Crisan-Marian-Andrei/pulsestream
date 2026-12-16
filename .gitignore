@@ -21,6 +21,13 @@ __pycache__/
 .idea/
 .vscode/
 
+# Flask
+instance/
+.coverage
+htmlcov/
+build/
+*.egg-info/
+
 # Frontend (pentru partea de React de mai târziu)
 node_modules/
 dist/
