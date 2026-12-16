@@ -1,11 +1,10 @@
 import hashlib
-from datetime import datetime
 
 from sqlalchemy import and_, func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from .models import Document, Keyword, PipelineRun, Sentiment
+from .models import Document, Keyword, PipelineRun, Sentiment, utcnow
 
 
 class KeywordRepository:
@@ -20,6 +19,22 @@ class KeywordRepository:
     
     def list_all(self) -> list[Keyword]:
         return list(self.session.scalars(select(Keyword)).all())
+    
+    def delete(self, keyword_id: int) -> bool:
+            keyword = self.session.get(Keyword, keyword_id) #find the row
+            if keyword is None:
+                return False
+            self.session.delete(keyword)
+            self.session.commit()
+            return True
+        
+    def update_interval(self, keyword_id: int, interval_minutes: int) -> bool:
+        keyword = self.session.get(Keyword, keyword_id)
+        if keyword is None:
+            return False
+        keyword.interval_minutes = interval_minutes
+        self.session.commit()
+        return True
     
 class DocumentRepository:
     def __init__(self, session: Session):
@@ -58,6 +73,7 @@ class DocumentRepository:
         for row in result:
             rows.append(row)
         return rows
+    
 
 class SentimentRepository:
     def __init__(self, session: Session):
@@ -95,7 +111,7 @@ class PipelineRunRepository:
 
     def finish_run(self, run_id, fetched, inserted, error=None):
         run = self.session.get(PipelineRun, run_id)
-        run.finished_at = datetime.now()
+        run.finished_at = utcnow()
         run.fetched = fetched
         run.inserted = inserted
         run.error = error
