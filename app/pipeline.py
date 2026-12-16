@@ -83,3 +83,19 @@ class Pipeline:
             scored += saved
 
         return scored
+
+    def run(self, keyword: str, keyword_id: int, since: datetime) -> dict:
+        run_id = self.run_repo.start_run(keyword_id)
+        fetched = 0
+        inserted = 0
+
+        try:
+            fetched, documents = self.collect(keyword, keyword_id, since)
+            inserted = self.document_repo.add_many(documents)
+            scored = self.score()
+        except Exception as e:
+            self.run_repo.finish_run(run_id, fetched, inserted, error=str(e))
+            raise
+
+        self.run_repo.finish_run(run_id, fetched, inserted)
+        return {"fetched": fetched, "inserted": inserted, "scored": scored}
