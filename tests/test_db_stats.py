@@ -1,7 +1,7 @@
 from datetime import datetime
 
 import pytest
-from sqlalchemy import create_engine, select
+from sqlalchemy import create_engine, select, text
 from sqlalchemy.orm import Session
 
 from app.db.models import Base, Document, PipelineRun, Sentiment, Keyword
@@ -13,6 +13,7 @@ from app.db.repositories import (
     StatsRepository,
 )
 
+from app.db.session import engine
 
 @pytest.fixture
 def session():
@@ -256,3 +257,6 @@ def test_update_interval(session):
     session.rollback()
     assert session.get(Keyword, kw.id).interval_minutes == 10
     
+def test_foreign_keys_enabled():
+    with engine.connect() as conn:
+        assert conn.execute(text("PRAGMA foreign_keys")).scalar() == 1
