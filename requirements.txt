@@ -10,4 +10,4 @@ pytest
 pandas
 scikit-learn
 jupyter
-
+flask
