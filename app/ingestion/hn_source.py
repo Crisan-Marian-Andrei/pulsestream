@@ -1,6 +1,8 @@
 from datetime import datetime, timezone
 
-from app.ingestion.base import RawItem
+import requests
+
+from app.ingestion.base import RawItem, BaseSource
 
 
 def unix_to_utc(ts: int) -> datetime:
@@ -44,3 +46,30 @@ def parse_hits(data: dict) -> list[RawItem]:
         ))
 
     return items
+
+
+class HackerNewsSource(BaseSource):
+    name = "hackernews"
+
+    def _download(self, keyword: str, tags: str, since: datetime) -> dict:
+        url = "https://hn.algolia.com/api/v1/search_by_date"
+        params = {
+            "query": keyword,
+            "tags": tags,
+            "hitsPerPage": 100,
+            "numericFilters": f"created_at_i>{int(since.timestamp())}",
+        }
+
+        response = requests.get(url, params=params, timeout=10)
+        response.raise_for_status()
+
+        return response.json()
+
+    def fetch(self, keyword: str, since: datetime) -> list[RawItem]:
+        stories_data = self._download(keyword, "story", since)
+        comments_data = self._download(keyword, "comment", since)
+
+        stories = parse_hits(stories_data)
+        comments = parse_hits(comments_data)
+
+        return stories + comments
