@@ -16,7 +16,13 @@ class KeywordRepository:
         self.session.add(keyword)
         self.session.commit()
         return keyword
-    
+
+    def get_or_create(self, term: str, interval_minutes: int = 30) -> Keyword:
+        keyword = self.session.scalars(select(Keyword).where(Keyword.term == term)).first()
+        if keyword is None:
+            keyword = self.add(term, interval_minutes)
+        return keyword
+
     def list_all(self) -> list[Keyword]:
         return list(self.session.scalars(select(Keyword)).all())
     

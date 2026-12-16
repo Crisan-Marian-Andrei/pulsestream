@@ -37,14 +37,17 @@ class Keyword(Base):
 
 class Document(Base):
     __tablename__ = "documents"
-    __table_args__ = (UniqueConstraint("source", "external_id"),)
+    __table_args__ = (
+        UniqueConstraint("keyword_id", "source", "external_id"),
+        UniqueConstraint("keyword_id", "content_hash"),
+    )
     
     id: Mapped[int] = mapped_column(primary_key=True)
     keyword_id: Mapped[int] = mapped_column(ForeignKey("keywords.id"))
     source: Mapped[str] = mapped_column(String(200))
     external_id: Mapped[str] = mapped_column(String(512))
     content: Mapped[str] = mapped_column(Text)
-    content_hash: Mapped[str] = mapped_column(String(200), unique=True)
+    content_hash: Mapped[str] = mapped_column(String(200))
     url: Mapped[str] = mapped_column(Text)
     title: Mapped[str | None] = mapped_column(Text)
     author: Mapped[str | None] = mapped_column(String(200))
