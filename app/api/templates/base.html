@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>
+            {% block title %}
+                Pulsestream
+            {% endblock %}
+        </title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="{{ url_for("static", filename="css/base.css") }}">
+
+        {% block other_css %}{% endblock %}
+    </head>
+    <body>
+         <div class="dashboard-container">
+            <aside class="dashboard-cpanel">
+                <header class="dashboard-header">
+                    <a href="{{ url_for("overview") }}">
+                        <img src="{{ url_for("static", filename="img/logo.png") }}" class="logo">
+                    </a>
+                </header>
+
+                <nav class="dashboard-navbar">
+                    <ul class="navbar-links">
+                        <li class="navbar-links-item">
+                            <a href="{{ url_for("overview") }}" class="navbar-link">
+                                <img src="{{ url_for("static", filename="img/icons/overview-icon.png") }}" class="navbar-link-icon">
+                                <span>Overview</span>
+                            </a>
+                        </li>
+
+                        <li class="navbar-links-item">
+                            <a href="{{ url_for("mentions") }}" class="navbar-link">
+                                <img src="{{ url_for("static", filename="img/icons/mentions-icon.png") }}" class="navbar-link-icon">
+                                <span>Mentions</span>
+                            </a>
+                        </li>
+
+                        <li class="navbar-links-item">
+                            <a href="{{ url_for("keywords") }}" class="navbar-link">
+                                <img src="{{ url_for("static", filename="img/icons/keyword-icon.png") }}" class="navbar-link-icon">
+                                <span>Keywords</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+            
+            <main class = "dashboard-content">
+                {% block  dashboard_content %}{% endblock %}
+            </main>
+         </div>
+    </body>
+</html>
