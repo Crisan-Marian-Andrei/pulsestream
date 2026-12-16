@@ -3,3 +3,11 @@ feedparser
 beautifulsoup4
 langdetect
 pytest
+sqlalchemy==2.1.10
+transformers
+torch
+pytest
+pandas
+scikit-learn
+jupyter
+
