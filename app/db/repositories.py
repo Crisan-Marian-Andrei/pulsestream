@@ -116,6 +116,35 @@ class PipelineRunRepository:
         run.inserted = inserted
         run.error = error
         self.session.commit()
+    
+    def list_recent(self, limit: int = 20, term: str | None = None) -> list[dict]:
+        query = select(PipelineRun, Keyword.term).join(
+            Keyword, PipelineRun.keyword_id == Keyword.id
+        )
+        if term is not None:
+            query = query.where(Keyword.term == term)
+        query = query.order_by(PipelineRun.started_at.desc(), PipelineRun.id.desc())
+        query = query.limit(limit)
+        
+        results = []
+        for run, keyword_term in self.session.execute(query).all():
+            if run.finished_at is None:
+                status = "running"
+            elif run.error is not None:
+                status = "failed"
+            else:
+                status = "success"
+            results.append({
+                "id": run.id,
+                "term": keyword_term,
+                "started_at": run.started_at,
+                "finished_at": run.finished_at,
+                "status": status,
+                "fetched": run.fetched,
+                "inserted": run.inserted,
+                "error": run.error,
+            })
+        return results
 
 
 class StatsRepository:
