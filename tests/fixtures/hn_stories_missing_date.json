@@ -1,0 +1,898 @@
+{
+  "exhaustive": {
+    "nbHits": false,
+    "typo": false
+  },
+  "exhaustiveNbHits": false,
+  "exhaustiveTypo": false,
+  "hits": [
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "penneyd"
+        },
+        "title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> battery supplier halts all global plants after cyberattack"
+        },
+        "url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://www.thetimes.com/business/technology/article/07lg-cp2hsvdgn"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_penneyd",
+        "story_50795810"
+      ],
+      "author": "penneyd",
+      "created_at": "2026-12-07T14:44:03Z",
+      "num_comments": 0,
+      "objectID": "50795810",
+      "points": 2,
+      "story_id": 50795810,
+      "title": "Tesla battery supplier halts all global plants after cyberattack",
+      "updated_at": "2026-12-07T15:27:02Z",
+      "url": "https://www.thetimes.com/business/technology/article/07lg-cp2hsvdgn"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "tosh"
+        },
+        "title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> and SpaceX call off talks for history's biggest corporate merger"
+        },
+        "url": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "https://www.cnn.com/2026/12/07/business/<em>tesla</em>-and-spacex-merger"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_tosh",
+        "story_50795348"
+      ],
+      "author": "tosh",
+      "children": [
+        50795471
+      ],
+      "created_at": "2026-12-07T14:01:45Z",
+      "created_at_i": 1796652105,
+      "num_comments": 1,
+      "objectID": "50795348",
+      "points": 7,
+      "story_id": 50795348,
+      "title": "Tesla and SpaceX call off talks for history's biggest corporate merger",
+      "updated_at": "2026-12-07T16:31:33Z",
+      "url": "https://www.cnn.com/2026/12/07/business/tesla-and-spacex-merger"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "rozek1szymon"
+        },
+        "title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "Show HN: Azure integration platform in Terraform, <em>testa</em>ble without Azure"
+        },
+        "url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://github.com/rozekszymon/azure-integration-platform"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_rozek1szymon",
+        "story_50795013",
+        "show_hn"
+      ],
+      "author": "rozek1szymon",
+      "children": [
+        50795014
+      ],
+      "created_at": "2026-12-07T13:28:10Z",
+      "created_at_i": 1796650090,
+      "num_comments": 0,
+      "objectID": "50795013",
+      "points": 1,
+      "story_id": 50795013,
+      "title": "Show HN: Azure integration platform in Terraform, testable without Azure",
+      "updated_at": "2026-12-07T13:31:44Z",
+      "url": "https://github.com/rozekszymon/azure-integration-platform"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "sebastian_z"
+        },
+        "title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> and SpaceX end talks over merger"
+        },
+        "url": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "https://www.nbcnews.com/business/corporations/<em>tesla</em>-spacex-end-merger-talks-largest-deal-time-rcna613248"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_sebastian_z",
+        "story_50794610"
+      ],
+      "author": "sebastian_z",
+      "children": [
+        50795122
+      ],
+      "created_at": "2026-12-07T12:48:29Z",
+      "created_at_i": 1796647709,
+      "num_comments": 1,
+      "objectID": "50794610",
+      "points": 8,
+      "story_id": 50794610,
+      "title": "Tesla and SpaceX end talks over merger",
+      "updated_at": "2026-12-07T14:21:46Z",
+      "url": "https://www.nbcnews.com/business/corporations/tesla-spacex-end-merger-talks-largest-deal-time-rcna613248"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "berkeleyjunk"
+        },
+        "title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em>, SpaceX Call Off Merger Talks"
+        },
+        "url": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-07-2026/card/<em>tesla</em>-spacex-call-off-merger-talks-ZLBQIjMhclrcAMynQJPV"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_berkeleyjunk",
+        "story_50794338"
+      ],
+      "author": "berkeleyjunk",
+      "children": [
+        50796776,
+        50794821,
+        50796250
+      ],
+      "created_at": "2026-12-07T12:18:03Z",
+      "created_at_i": 1796645883,
+      "num_comments": 3,
+      "objectID": "50794338",
+      "points": 167,
+      "story_id": 50794338,
+      "title": "Tesla, SpaceX Call Off Merger Talks",
+      "updated_at": "2026-12-07T17:08:24Z",
+      "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-07-2026/card/tesla-spacex-call-off-merger-talks-ZLBQIjMhclrcAMynQJPV"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "jacquesm"
+        },
+        "title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> and SpaceX End Merger Talks After Reaching Impasse"
+        },
+        "url": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "https://www.bloomberg.com/news/articles/2026-12-07/<em>tesla</em>-ends-talks-to-combine-with-spacex-unable-to-agree-terms"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_jacquesm",
+        "story_50794323"
+      ],
+      "author": "jacquesm",
+      "created_at": "2026-12-07T12:15:53Z",
+      "created_at_i": 1796645753,
+      "num_comments": 0,
+      "objectID": "50794323",
+      "points": 12,
+      "story_id": 50794323,
+      "title": "Tesla and SpaceX End Merger Talks After Reaching Impasse",
+      "updated_at": "2026-12-07T14:17:59Z",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-07/tesla-ends-talks-to-combine-with-spacex-unable-to-agree-terms"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "ViktorRay"
+        },
+        "story_text": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<a href=\"https://apnews.com/article/tesla-spacex-elon-musk-merger-ma-fb1347340c470afd53d7fb31bbbf9428\" rel=\"nofollow\">https://apnews.com/article/<em>tesla</em>-spacex-elon-musk-merger-ma-...</a>"
+        },
+        "title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> and SpaceX end talks over merger"
+        },
+        "url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_ViktorRay",
+        "story_50794287",
+        "front_page"
+      ],
+      "author": "ViktorRay",
+      "children": [
+        50795407,
+        50794977,
+        50795128,
+        50794374,
+        50795464,
+        50795871,
+        50796533,
+        50794628,
+        50795824,
+        50794429,
+        50796178,
+        50796837,
+        50794504,
+        50795258,
+        50794756,
+        50797639,
+        50795183,
+        50795414,
+        50795239,
+        50797098,
+        50797421,
+        50796307,
+        50796327,
+        50797476,
+        50797381,
+        50794758,
+        50797545,
+        50795184,
+        50796324,
+        50796747,
+        50795628,
+        50795452,
+        50795384,
+        50796138,
+        50797613,
+        50795292,
+        50795308,
+        50795093,
+        50796210,
+        50796215,
+        50795263,
+        50797382,
+        50796091,
+        50795236
+      ],
+      "created_at": "2026-12-07T12:12:10Z",
+      "created_at_i": 1796645530,
+      "num_comments": 237,
+      "objectID": "50794287",
+      "points": 138,
+      "story_id": 50794287,
+      "story_text": "<a href=\"https:&#x2F;&#x2F;apnews.com&#x2F;article&#x2F;tesla-spacex-elon-musk-merger-ma-fb1347340c470afd53d7fb31bbbf9428\" rel=\"nofollow\">https:&#x2F;&#x2F;apnews.com&#x2F;article&#x2F;tesla-spacex-elon-musk-merger-ma-...</a>",
+      "title": "Tesla and SpaceX end talks over merger",
+      "updated_at": "2026-12-07T17:20:54Z",
+      "url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "bko"
+        },
+        "title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em>, SpaceX call off merger talks after valuation deadlock"
+        },
+        "url": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "https://www.reuters.com/business/media-telecom/<em>tesla</em>-spacex-end-merger-talks-2026-12-07/"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_bko",
+        "story_50794237"
+      ],
+      "author": "bko",
+      "created_at": "2026-12-07T12:05:25Z",
+      "created_at_i": 1796645125,
+      "num_comments": 0,
+      "objectID": "50794237",
+      "points": 2,
+      "story_id": 50794237,
+      "title": "Tesla, SpaceX call off merger talks after valuation deadlock",
+      "updated_at": "2026-12-07T13:18:44Z",
+      "url": "https://www.reuters.com/business/media-telecom/tesla-spacex-end-merger-talks-2026-12-07/"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "aghuang"
+        },
+        "title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "SpaceX and <em>Tesla</em> terminate merger talks"
+        },
+        "url": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "https://www.cnbc.com/2026/12/07/spacex-and-<em>tesla</em>-terminate-merger-talks.html"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_aghuang",
+        "story_50794191"
+      ],
+      "author": "aghuang",
+      "children": [
+        50796254
+      ],
+      "created_at": "2026-12-07T12:00:41Z",
+      "created_at_i": 1796644841,
+      "num_comments": 1,
+      "objectID": "50794191",
+      "points": 6,
+      "story_id": 50794191,
+      "title": "SpaceX and Tesla terminate merger talks",
+      "updated_at": "2026-12-07T15:20:15Z",
+      "url": "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "gwu78"
+        },
+        "title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "Jensen Huang Just Gave <em>Tesla</em> Shareholders Reason to Worry About a SpaceX Merger"
+        },
+        "url": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "https://www.inc.com/jason-aten/jensen-huang-just-gave-<em>tesla</em>-shareholders-a-very-good-reason-to-worry-about-a-spacex-merger/91447741"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_gwu78",
+        "story_50791228"
+      ],
+      "author": "gwu78",
+      "created_at": "2026-12-07T04:51:29Z",
+      "created_at_i": 1796619089,
+      "num_comments": 0,
+      "objectID": "50791228",
+      "points": 3,
+      "story_id": 50791228,
+      "title": "Jensen Huang Just Gave Tesla Shareholders Reason to Worry About a SpaceX Merger",
+      "updated_at": "2026-12-07T06:06:58Z",
+      "url": "https://www.inc.com/jason-aten/jensen-huang-just-gave-tesla-shareholders-a-very-good-reason-to-worry-about-a-spacex-merger/91447741"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "MilnerRoute"
+        },
+        "title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "Musk's Bitcoin bet at <em>Tesla</em> and SpaceX is starting to look like a bad idea"
+        },
+        "url": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "https://electrek.co/2026/12/03/musk-bitcoin-<em>tesla</em>-spacex-crash-bad-idea/"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_MilnerRoute",
+        "story_50787500"
+      ],
+      "author": "MilnerRoute",
+      "children": [
+        50787787
+      ],
+      "created_at": "2026-12-06T20:40:10Z",
+      "created_at_i": 1796589610,
+      "num_comments": 3,
+      "objectID": "50787500",
+      "points": 14,
+      "story_id": 50787500,
+      "title": "Musk's Bitcoin bet at Tesla and SpaceX is starting to look like a bad idea",
+      "updated_at": "2026-12-07T06:33:28Z",
+      "url": "https://electrek.co/2026/12/03/musk-bitcoin-tesla-spacex-crash-bad-idea/"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "peter_d_sherman"
+        },
+        "title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "Legacy GPU LLM Notes \u2013 <em>Tesla</em> V100 (Sm_70), Pascal GTX 1070, RTX 4070"
+        },
+        "url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://github.com/christopherrobertbrooks-tech/legacy-gpu-llm-notes"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_peter_d_sherman",
+        "story_50784921"
+      ],
+      "author": "peter_d_sherman",
+      "created_at": "2026-12-06T16:11:05Z",
+      "created_at_i": 1796573465,
+      "num_comments": 0,
+      "objectID": "50784921",
+      "points": 1,
+      "story_id": 50784921,
+      "title": "Legacy GPU LLM Notes \u2013 Tesla V100 (Sm_70), Pascal GTX 1070, RTX 4070",
+      "updated_at": "2026-12-06T16:14:41Z",
+      "url": "https://github.com/christopherrobertbrooks-tech/legacy-gpu-llm-notes"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "gwu78"
+        },
+        "title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em>'s Annual Meeting Proved It Needs a SpaceX Bailout"
+        },
+        "url": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "https://www.barrons.com/articles/<em>tesla</em>-stock-price-annual-meeting-spacex-0f4028f8"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_gwu78",
+        "story_50778772"
+      ],
+      "author": "gwu78",
+      "created_at": "2026-12-05T22:49:20Z",
+      "created_at_i": 1796510960,
+      "num_comments": 0,
+      "objectID": "50778772",
+      "points": 9,
+      "story_id": 50778772,
+      "title": "Tesla's Annual Meeting Proved It Needs a SpaceX Bailout",
+      "updated_at": "2026-12-06T08:01:55Z",
+      "url": "https://www.barrons.com/articles/tesla-stock-price-annual-meeting-spacex-0f4028f8"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "underseacables"
+        },
+        "title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "Musk Endorses Autonomous Airstream Concept Built on <em>Tesla</em> Robovan"
+        },
+        "url": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "https://www.basenor.com/blogs/news/musk-endorses-autonomous-airstream-concept-built-on-<em>tesla</em>-robovan"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_underseacables",
+        "story_50778333"
+      ],
+      "author": "underseacables",
+      "children": [
+        50778351
+      ],
+      "created_at": "2026-12-05T21:59:28Z",
+      "created_at_i": 1796507968,
+      "num_comments": 1,
+      "objectID": "50778333",
+      "points": 2,
+      "story_id": 50778333,
+      "title": "Musk Endorses Autonomous Airstream Concept Built on Tesla Robovan",
+      "updated_at": "2026-12-06T00:21:39Z",
+      "url": "https://www.basenor.com/blogs/news/musk-endorses-autonomous-airstream-concept-built-on-tesla-robovan"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "gwu78"
+        },
+        "title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> could owe millions after judge tentatively finds workplace discrimination"
+        },
+        "url": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "https://www.reuters.com/business/world-at-work/<em>tesla</em>-could-owe-millions-after-judge-tentatively-finds-it-discriminated-against-2026-12-03/"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_gwu78",
+        "story_50778194"
+      ],
+      "author": "gwu78",
+      "children": [
+        50778795,
+        50778757
+      ],
+      "created_at": "2026-12-05T21:47:10Z",
+      "created_at_i": 1796507230,
+      "num_comments": 2,
+      "objectID": "50778194",
+      "points": 7,
+      "story_id": 50778194,
+      "title": "Tesla could owe millions after judge tentatively finds workplace discrimination",
+      "updated_at": "2026-12-06T23:56:27Z",
+      "url": "https://www.reuters.com/business/world-at-work/tesla-could-owe-millions-after-judge-tentatively-finds-it-discriminated-against-2026-12-03/"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "cisc"
+        },
+        "title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "Elon Musk admits <em>Tesla</em> HW3 cars shipped with a defective chip"
+        },
+        "url": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "https://electrek.co/2026/12/04/musk-admits-<em>tesla</em>-hw3-chip-defect-millions/"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_cisc",
+        "story_50764997"
+      ],
+      "author": "cisc",
+      "created_at": "2026-12-04T18:43:00Z",
+      "created_at_i": 1796409780,
+      "num_comments": 0,
+      "objectID": "50764997",
+      "points": 9,
+      "story_id": 50764997,
+      "title": "Elon Musk admits Tesla HW3 cars shipped with a defective chip",
+      "updated_at": "2026-12-04T22:33:41Z",
+      "url": "https://electrek.co/2026/12/04/musk-admits-tesla-hw3-chip-defect-millions/"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "tosh"
+        },
+        "title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "EU may vote on authorising <em>Tesla</em> assisted-driving system at Dec 15 meeting"
+        },
+        "url": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "https://www.reuters.com/technology/eu-may-vote-authorising-<em>tesla</em>-assisted-driving-system-dec-15-meeting-2026-11-26/"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_tosh",
+        "story_50764835"
+      ],
+      "author": "tosh",
+      "created_at": "2026-12-04T18:29:42Z",
+      "created_at_i": 1796408982,
+      "num_comments": 0,
+      "objectID": "50764835",
+      "points": 2,
+      "story_id": 50764835,
+      "title": "EU may vote on authorising Tesla assisted-driving system at Dec 15 meeting",
+      "updated_at": "2026-12-04T19:00:20Z",
+      "url": "https://www.reuters.com/technology/eu-may-vote-authorising-tesla-assisted-driving-system-dec-15-meeting-2026-11-26/"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "tosh"
+        },
+        "title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "France will vote in favour of <em>Tesla</em> Assisted Driving"
+        },
+        "url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://twitter.com/PhilippeTabarot/status/2128806633266413803"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_tosh",
+        "story_50764699"
+      ],
+      "author": "tosh",
+      "created_at": "2026-12-04T18:19:37Z",
+      "created_at_i": 1796408377,
+      "num_comments": 0,
+      "objectID": "50764699",
+      "points": 1,
+      "story_id": 50764699,
+      "title": "France will vote in favour of Tesla Assisted Driving",
+      "updated_at": "2026-12-04T18:23:20Z",
+      "url": "https://twitter.com/PhilippeTabarot/status/2128806633266413803"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "andsoitis"
+        },
+        "title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> chair she is heading a committee exploring a merger with SpaceX"
+        },
+        "url": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "https://www.washingtonpost.com/business/2026/12/03/<em>tesla</em>-is-exploring-possible-merger-with-spacex-automakers-board-chair-says/"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_andsoitis",
+        "story_50761265"
+      ],
+      "author": "andsoitis",
+      "created_at": "2026-12-04T14:27:41Z",
+      "created_at_i": 1796394461,
+      "num_comments": 0,
+      "objectID": "50761265",
+      "points": 2,
+      "story_id": 50761265,
+      "title": "Tesla chair she is heading a committee exploring a merger with SpaceX",
+      "updated_at": "2026-12-04T19:39:36Z",
+      "url": "https://www.washingtonpost.com/business/2026/12/03/tesla-is-exploring-possible-merger-with-spacex-automakers-board-chair-says/"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "frankacter"
+        },
+        "title": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "<em>Tesla</em> 2026 annual shareholder meeting"
+        },
+        "url": {
+          "fullyHighlighted": false,
+          "matchLevel": "full",
+          "matchedWords": [
+            "tesla"
+          ],
+          "value": "https://singjupost.com/<em>tesla</em>-2026-annual-shareholder-meeting-transcript/"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_frankacter",
+        "story_50758397"
+      ],
+      "author": "frankacter",
+      "created_at": "2026-12-04T09:18:19Z",
+      "created_at_i": 1796375899,
+      "num_comments": 0,
+      "objectID": "50758397",
+      "points": 2,
+      "story_id": 50758397,
+      "title": "Tesla 2026 annual shareholder meeting",
+      "updated_at": "2026-12-04T09:25:17Z",
+      "url": "https://singjupost.com/tesla-2026-annual-shareholder-meeting-transcript/"
+    }
+  ],
+  "hitsPerPage": 20,
+  "nbHits": 20356,
+  "nbPages": 50,
+  "page": 0,
+  "params": "query=tesla&tags=story&hitsPerPage=20&advancedSyntax=true&analyticsTags=backend",
+  "processingTimeMS": 20,
+  "processingTimingsMS": {
+    "_request": {
+      "queue": 134,
+      "roundTrip": 20
+    },
+    "fetch": {
+      "query": 2,
+      "scanning": 16,
+      "total": 19
+    },
+    "total": 20
+  },
+  "query": "tesla",
+  "serverTimeMS": 155
+}
