@@ -30,6 +30,20 @@ def test_add_keyword(session):
     assert keyword.interval_minutes == 2
     assert len(repo.list_all()) == 1
 
+def test_get_or_create_existing(session):
+    repo = KeywordRepository(session)
+    first = repo.get_or_create("tesla")
+    second = repo.get_or_create("tesla")
+    assert first.id == second.id
+    assert len(repo.list_all()) == 1
+
+def test_get_or_create_new_default_interval(session):
+    repo = KeywordRepository(session)
+    keyword = repo.get_or_create("nvidia")
+    assert keyword.id is not None
+    assert keyword.interval_minutes == 30
+    assert len(repo.list_all()) == 1
+
 def make_item(keyword_id, external_id, content,
               published_at=datetime(2026, 1, 1), source="reddit"):
     return {
@@ -61,7 +75,18 @@ def test_add_many_skips_same_content(session):
     ]
     assert repo.add_many(items) == 1
     assert len(session.scalars(select(Document)).all()) == 1
-    
+
+
+def test_same_text_under_two_keywords(session):
+    kw_repo = KeywordRepository(session)
+    kw1 = kw_repo.add("tesla", 30)
+    kw2 = kw_repo.add("nvidia", 30)
+    repo = DocumentRepository(session)
+    assert repo.add_many([make_item(kw1.id, "1", "same text")]) == 1
+    assert repo.add_many([make_item(kw2.id, "1", "same text")]) == 1
+    assert repo.add_many([make_item(kw1.id, "9", "same text")]) == 0
+    assert len(session.scalars(select(Document)).all()) == 2
+
 def test_add_many_long_external_id(session):
     keyword = KeywordRepository(session).add("test", 2)
     repo = DocumentRepository(session)
@@ -301,13 +326,13 @@ def test_list_mentions(session):
     make_scored(session, kw1.id, "1", "a", 1, "positive")
     make_scored(session, kw1.id, "2", "b", 2, "negative")
     make_scored(session, kw1.id, "3", "c", 3, "positive")
-    make_scored(session, kw2.id, "4", "d", 4, "positive")            # alt keyword
-    make_scored(session, kw1.id, "5", "e", 5, "positive", model="m2")  # alt model
+    make_scored(session, kw2.id, "4", "d", 4, "positive")            
+    make_scored(session, kw1.id, "5", "e", 5, "positive", model="m2") 
 
     repo = DocumentRepository(session)
 
     rows = repo.list_mentions("m1", term="tesla")
-    assert [r["content"] for r in rows] == ["c", "b", "a"]    # cele mai noi primele
+    assert [r["content"] for r in rows] == ["c", "b", "a"]  
     assert repo.count_mentions("m1", term="tesla") == 3
 
     rows = repo.list_mentions("m1", term="tesla", label="positive")
@@ -315,7 +340,6 @@ def test_list_mentions(session):
 
     rows = repo.list_mentions("m1", term="tesla", limit=2, offset=1)
     assert [r["content"] for r in rows] == ["b", "a"]
-    assert repo.count_mentions("m1", term="tesla") == 3        # total nu depinde de limit
-
+    assert repo.count_mentions("m1", term="tesla") == 3        
     rows = repo.list_mentions("m1", term="tesla", date_from=datetime(2026, 1, 2))
     assert [r["content"] for r in rows] == ["c", "b"]
