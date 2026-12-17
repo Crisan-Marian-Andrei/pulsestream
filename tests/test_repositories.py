@@ -2,10 +2,9 @@ import logging
 from datetime import datetime
 
 import pytest
-from sqlalchemy import create_engine, select, text, update
-from sqlalchemy.orm import Session
+from sqlalchemy import select, text, update
 
-from app.db.models import Base, Document, PipelineRun, Sentiment, Keyword
+from app.db.models import Document, PipelineRun, Sentiment, Keyword
 from app.db.repositories import (
     DocumentRepository,
     KeywordRepository,
@@ -15,14 +14,8 @@ from app.db.repositories import (
 )
 
 from app.db.session import engine
+from tests.helpers import make_item
 
-@pytest.fixture
-def session():
-    engine = create_engine("sqlite:///:memory:")
-    Base.metadata.create_all(engine)
-    with Session(engine) as s:
-        yield s
-        
 def test_add_keyword(session):
     repo = KeywordRepository(session)
     keyword = repo.add("test", 2)
@@ -44,17 +37,6 @@ def test_get_or_create_new_default_interval(session):
     assert keyword.id is not None
     assert keyword.interval_minutes == 30
     assert len(repo.list_all()) == 1
-
-def make_item(keyword_id, external_id, content,
-              published_at=datetime(2026, 1, 1), source="reddit"):
-    return {
-        "keyword_id": keyword_id,
-        "source": source,
-        "external_id": external_id,
-        "content": content,
-        "url": "http://example.com",
-        "published_at": published_at,
-    }
 
 def test_add_many_skips_duplicates(session):
     keyword = KeywordRepository(session).add("test", 2)
@@ -347,3 +329,21 @@ def test_add_many_does_not_print_duplicates(session, capsys, caplog):
         assert repo.add_many(items) == 1
     assert capsys.readouterr().out == ""
     assert "1 din 2" in caplog.text
+
+
+def test_sentiment_add_many_does_not_print_duplicates(session, capsys, caplog):
+    kw = KeywordRepository(session).add("test", 30)
+    DocumentRepository(session).add_many([make_item(kw.id, "1", "a")])
+    doc = session.scalars(select(Document)).first()
+    repo = SentimentRepository(session)
+    result = {
+        "document_id": doc.id,
+        "model_name": "m1",
+        "label": "positive",
+        "confidence": 0.9,
+        "probs": {"positive": 0.9, "neutral": 0.07, "negative": 0.03},
+    }
+    with caplog.at_level(logging.INFO):
+        assert repo.add_many([result, dict(result)]) == 1   # al doilea e duplicat
+    assert capsys.readouterr().out == ""
+    assert "1 din 2 sentimente respinse" in caplog.text
