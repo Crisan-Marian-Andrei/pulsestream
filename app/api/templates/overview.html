@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Overview{% endblock %}
+{% block other_css %}
+    <link rel="stylesheet" href="{{ url_for("static", filename="css/overview.css") }}">
+{% endblock %}
+
+{% block  dashboard_content %}
+    <h1 class="page-title dashboard-text-style-3">Overview</h1>
+    
+    <div class="dashboard-filter-bar dashboard-component-style-1">
+        <form class="dashboard-filter-form">
+            <div class="filter-form-group">
+                <label class="filter-form-label dashboard-text-style-2">Keyword</label>
+                <div class="select-group">
+                    <select class="filter-form-select dashboard-component-style-1">
+                        {% for keyword in keywords %}
+                            <option value="{{ keyword }}">{{ keyword }}</option>
+                        {% endfor %}
+                    </select>
+                    <img src="{{ url_for("static", filename="icons/select-icon.svg") }}" class="select-icon">
+                </div>
+            </div>
+
+            <div class="filter-form-group">
+                <label class="filter-form-label dashboard-text-style-2">Source</label>
+                <div class="select-group">
+                    <select class="filter-form-select dashboard-component-style-1">
+                        {% for source in sources %}
+                            <option value="{{ source }}">{{ source }}</option>
+                        {% endfor %}
+                    </select>
+                    <img src="{{ url_for("static", filename="icons/select-icon.svg") }}" class="select-icon">
+                </div>
+            </div>
+        </form>
+        
+        <button class="filter-reset-btn dashboard-component-style-1">
+            <img src="{{ url_for("static", filename="icons/reset-icon.svg") }}">
+            <span>Reset</span>
+        </button>
+    </div>
+
+    <section class="dashboard-kpi-cards">
+        <div class="kpi-card dashboard-component-style-1">
+            <h3 class="kpi-card-label dashboard-text-style-1">{{ mentions_card.title }}</h3>
+            <span class="kpi-card-mentions dashboard-text-style-3 "> 
+                {{ mentions_card.mentions }}
+            </span>
+            <p class="dashboard-text-style-2 kpi-card-description">{{ mentions_card.description }}</p>
+        </div>
+
+        {% for sentiment_card in sentiment_cards %}
+            {% if sentiment_card.title == "Positive" %}
+                {% set badge_style = "dashboard-component-style-2" %}
+                {% set percentage_color = "#299F6D" %}
+            {% elif sentiment_card.title == "Neutral" %}
+                {% set badge_style = "dashboard-component-style-3" %}
+                {% set percentage_color = "#657283" %}
+            {% else %}
+                {% set badge_style = "dashboard-component-style-4" %}
+                {% set percentage_color = "#DE3F5D" %}
+            {% endif %}
+
+            <div class="kpi-card dashboard-component-style-1">
+                <h3 class="kpi-card-label dashboard-text-style-1">{{ sentiment_card.title }}</h3>
+
+                <div class="kpi-card-stats">
+                    <span class="kpi-card-percentage" style="color: {{ percentage_color }}">
+                        {{ sentiment_card.percentage }}%
+                    </span>
+
+                    <span class="badge {{ badge_style }}"> 
+                        {{ sentiment_card.mentions }} mentions
+                    </span>
+                </div>
+
+                <p class="dashboard-text-style-2 kpi-card-description">{{ sentiment_card.description }}</p>
+            </div>
+        {% endfor %}
+    </section>
+
+    <section class="dashboard-top-mentions dashboard-component-style-1">
+        <h2 class="top-mentions-label dashboard-text-style-3">Top Mentions</h2>
+        <p class="top-mentions-description dashboard-text-style-2">Most relevant recent items</p>
+        <ul class="top-mentions-list">
+            {% for mention in top_mentions %}
+                {% if mention.sentiment.label == "Positive" %}
+                    {% set badge_style = "dashboard-component-style-2" %}
+                {% elif mention.sentiment.label == "Neutral" %}
+                    {% set badge_style = "dashboard-component-style-3" %}
+                {% else %}
+                    {% set badge_style = "dashboard-component-style-4" %}
+                {% endif %}
+
+                <li>
+                    <article class="mention">
+                        <header class="mention-header">
+                            <a href="{{ mention.url }}" class="mention-link">
+                                <h3 class="mention-title dashboard-text-style-1"> {{ mention.title }}</h3>
+                                <img src="{{ url_for("static", filename="icons/forward-page-icon.svg") }}">
+                            </a>
+                        </header>
+
+                        <div class="mention-badges">
+                            <span class="badge {{ badge_style }}">{{ mention.sentiment }}</span>
+                            <span class="badge dashboard-component-style-5">{{ mention.source }}</span>
+                            <span class="badge dashboard-component-style-3">{{ mention.keyword }}</span>
+                        </div>
+
+                        <footer class="mention-footer">
+                            <span class="mention-author dashboard-text-style-2">{{ mention.author }}</span>
+                            <time class="mention-date dashboard-text-style-2">{{ mention.date }}</time>
+                        </footer>
+                    </article>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endblock %}

@@ -1,27 +1,18 @@
-/* Global Settings */
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap');
-
-* {
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: "Open Sans", sans-serif;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
 .dashboard-container {
+    position: relative;
     max-width: 100%;
     display: grid;
 }
 
+/* --- Dashboard cpanel */
+
 .dashboard-cpanel {
+    position: fixed;
+    z-index: 1;
+    height: 9rem;
+    left: 0;
+    right: 0;
+    top: 0;
     display: flex;
     flex-direction: column;
     background-color: #111727;
@@ -31,8 +22,6 @@ a {
 }
 
 .dashboard-header {
-    display: flex;
-    justify-content: center;
     padding-top: 1.5rem;
     padding-bottom: 1.5rem;
     padding-inline: 2rem;
@@ -47,22 +36,20 @@ a {
 
 .dashboard-navbar {
     padding-inline: 1.75rem;
-    font-size: .9rem;
+    font-size: .85rem;
 }
 
 .navbar-links {
     display: flex;
-    justify-content: center;
-    /* flex-direction: column; */
     gap: 1rem;
-    color: #abb5c5;
+    color: #fff;
     list-style-type: none;
 }
 
 .navbar-link {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 1.125rem;
     padding: .75rem 0.75rem;
     width: 100%;
 }
@@ -77,18 +64,36 @@ a {
     color: #FFF;
 }
 
-@media (min-width: 60rem) {
-    .dashboard-container{
-        grid-template-columns: 18rem auto;
-    }
+/* --- Dashboard cpanel */
 
-    .dashboard-header {
-        display: block;
-    }
+/* -- Dashboard content --- */
 
+.dashboard-content {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1.5rem;
+    min-width: 0;
+}
+
+/* -- Dashboard content --- */
+
+@media (min-width: 55rem) {
     .dashboard-cpanel {
-        gap: 2rem;
+        width: 15rem;
         height: 100vh;
+        position: fixed;
+        left: 0;
+        gap: 2rem;
+    }
+
+    .dashboard-content {
+        position: absolute;
+        left: 15rem;
     }
 
     .navbar-links {
@@ -96,6 +101,21 @@ a {
     }   
 
     .navbar-links-item:hover {
-        font-size: 1rem;
+        transform: translateY(10%);
+    }
+
+    .dashboard-content {
+        top: 0;
+        padding: 2.5rem;
+    }
+}
+
+@media (min-width: 70rem) {
+    .dashboard-cpanel {
+        width: 20rem;
+    }
+
+    .dashboard-content {
+        left: 20rem;
     }
 }

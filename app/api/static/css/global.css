@@ -1,0 +1,64 @@
+/* Global Settings */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background-color: #F8F9FB;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* --- Dashboard styles --- */
+
+.dashboard-component-style-1 {
+    background-color: #FFF;
+    border: 1px solid #E8E7ED;
+    box-shadow: 0px 1px 5px 4px rgba(175, 175, 175, 0.08);
+}
+
+.dashboard-component-style-2 {
+    background-color: #D8FBE3;
+    color: #1E6442;
+}
+
+.dashboard-component-style-3 {
+    background-color: #E7E8ED;
+    color: #657084;
+}
+
+.dashboard-component-style-4 {
+    background-color: #FDE6E4;
+    color: #DE3F5F;
+}
+
+.dashboard-component-style-5 {
+    background-color: #FEE9CE;
+    color: #AE520C;
+}
+
+.dashboard-text-style-1 {
+    color: #0E162B;
+    font-weight: 600;
+}
+
+.dashboard-text-style-2 {
+    color: #475061;
+    font-weight: 500;
+    font-size: .85rem;
+}
+
+.dashboard-text-style-3 {
+    color: #0E162B;
+    font-weight: 700;
+}
+
+/* --- Dashboard styles --- */

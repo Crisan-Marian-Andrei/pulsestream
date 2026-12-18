@@ -1,0 +1,200 @@
+.page-title {
+    font-size: 1.8rem;
+}
+
+/* --- Dashboard overview filter bar --- */
+
+.dashboard-filter-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .5rem;
+    padding: 1rem 1.5rem;
+    border-radius: 1rem;
+}
+
+.dashboard-filter-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    max-width: 35rem;
+    width: 100%;
+}
+
+.filter-form-group{
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.select-group {
+    position: relative;
+}
+
+.filter-form-select {
+    outline: none;
+    padding: .5rem;
+    appearance: none;
+    width: 100%;
+    cursor: pointer;
+    border-radius: .5rem;
+}
+
+.select-icon {
+    position: absolute;
+    right: .5rem;
+    top: .5rem;
+    pointer-events: none;
+}
+
+.filter-reset-btn {
+    display: flex;
+    gap: .25rem;
+    cursor: pointer;
+    padding: .5rem;
+    appearance: none; 
+    border-radius: .5rem;
+}
+
+/* --- Dashboard overview filter bar --- */
+
+/* --- Dashboard kpi cards --- */
+
+.dashboard-kpi-cards {
+    display: grid;
+    gap: 1rem;
+}
+
+.kpi-card {
+    display: grid;
+    gap: .5rem;
+    padding: 1rem;
+    border-radius: 1rem;
+    transition: ease 0.2s;
+}
+
+.kpi-card-label {
+    font-size: 1rem;
+}
+
+.kpi-card:hover {
+    transform: scale(1.05);
+}
+
+.kpi-card-stats {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.kpi-card-percentage {
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.kpi-card-mentions {
+    font-size: 1.5rem;
+}
+
+.badge {
+    display: block;
+    border-radius: 1rem;
+    font-weight: 600;
+    padding: .3rem .5rem;
+    font-size: .85rem;
+}
+
+.kpi-card-description {
+    border-radius: .5rem;
+    font-size: .85rem;
+}
+
+/* --- Dashboard kpi cards --- */
+
+/* --- Dashboard top mentions --- */
+
+.dashboard-top-mentions {
+    display: grid;
+    gap: .75rem;
+    padding: 2rem;
+    border-radius: 1rem;
+}
+
+.top-mentions-label {
+    font-size: 1.2rem;
+}
+
+.top-mentions-list {
+    display: grid;
+    list-style-type: none;
+}
+
+.top-mentions-list li:last-child .mention{
+    border: none;
+}
+
+.mention {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    border-bottom: 2px solid #E8E7ED;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    transition: ease 0.2s;
+}
+
+.mention:hover {
+    transform: scale(1.01);
+}
+
+.mention-link {
+    display: flex;
+    gap: .75rem;
+}
+
+.mention-title {
+    font-size: 1rem;
+}
+
+.mention-badges {
+    display: flex;
+    gap: .5rem;
+}
+
+.mention-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: .5rem;
+}
+
+/* --- Dashboard top mentions --- */
+
+@media (min-width: 30rem) {
+    .filter-reset-btn {
+        align-self: flex-end;
+    }
+    
+    .dashboard-filter-bar {
+        display: flex;
+        justify-content: space-between;
+        flex-direction: row;
+    }
+
+    .dashboard-kpi-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 80rem) {
+    .dashboard-kpi-cards {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (min-width: 100rem) {
+    .mention {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 20rem 14rem;
+        align-items: center;
+    }
+}

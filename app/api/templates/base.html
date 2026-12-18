@@ -3,14 +3,11 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title>
-            {% block title %}
-                Pulsestream
-            {% endblock %}
-        </title>
+        <title>{% block title %}Pulsestream{% endblock %}</title>
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="stylesheet" href="{{ url_for("static", filename="css/base.css") }}">
+        <link rel="stylesheet" href="{{ url_for("static", filename="css/global.css") }}">
 
         {% block other_css %}{% endblock %}
     </head>
@@ -27,21 +24,21 @@
                     <ul class="navbar-links">
                         <li class="navbar-links-item">
                             <a href="{{ url_for("overview") }}" class="navbar-link">
-                                <img src="{{ url_for("static", filename="img/icons/overview-icon.png") }}" class="navbar-link-icon">
+                                <img src="{{ url_for("static", filename="icons/overview-icon.svg") }}" class="navbar-link-icon">
                                 <span>Overview</span>
                             </a>
                         </li>
 
                         <li class="navbar-links-item">
                             <a href="{{ url_for("mentions") }}" class="navbar-link">
-                                <img src="{{ url_for("static", filename="img/icons/mentions-icon.png") }}" class="navbar-link-icon">
+                                <img src="{{ url_for("static", filename="icons/mentions-icon.svg") }}" class="navbar-link-icon">
                                 <span>Mentions</span>
                             </a>
                         </li>
 
                         <li class="navbar-links-item">
                             <a href="{{ url_for("keywords") }}" class="navbar-link">
-                                <img src="{{ url_for("static", filename="img/icons/keyword-icon.png") }}" class="navbar-link-icon">
+                                <img src="{{ url_for("static", filename="icons/keyword-icon.svg") }}" class="navbar-link-icon">
                                 <span>Keywords</span>
                             </a>
                         </li>
@@ -49,7 +46,7 @@
                 </nav>
             </aside>
             
-            <main class = "dashboard-content">
+            <main class="dashboard-content">
                 {% block  dashboard_content %}{% endblock %}
             </main>
          </div>
