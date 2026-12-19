@@ -1,6 +1,15 @@
-{% macro filter_bar(keywords, sources, form_class="") %}
+{% macro filter_bar(keywords, sources, hx_url="", hx_target="", form_class="") %}
     <div class="filter-bar panel-card dashboard-component-style-1">
-        <form class="filter-form {{ form_class }}">
+        <form
+            id="filter-form"
+            class="filter-form {{ form_class }}"
+            {% if hx_url %}
+                hx-get="{{ hx_url }}"
+                hx-trigger="change"
+                hx-target="{{ hx_target }}"
+                hx-swap="outerHTML"
+            {% endif %}
+        >
             <div class="form-group">
                 <label class="dashboard-text-style-2" for="filter-keyword">Keyword</label>
                 <div class="select-group">
@@ -19,8 +28,8 @@
                 <div class="select-group">
                     <select id="filter-source" name="source" class="form-control dashboard-component-style-1">
                         <option value="">All sources</option>
-                        {% for source in sources %}
-                            <option value="{{ source }}">{{ source }}</option>
+                        {% for source_key, source_label in sources %}
+                            <option value="{{ source_key }}">{{ source_label }}</option>
                         {% endfor %}
                     </select>
                     <img src="{{ url_for("static", filename="icons/select-icon.svg") }}" class="select-icon">
@@ -32,7 +41,16 @@
             {% endif %}
         </form>
 
-        <button type="button" class="filter-reset-btn dashboard-component-style-1">
+        <button
+            type="button"
+            class="filter-reset-btn dashboard-component-style-1"
+            {% if hx_url %}
+                hx-get="{{ hx_url }}"
+                hx-target="{{ hx_target }}"
+                hx-swap="outerHTML"
+                onclick="document.getElementById('filter-form').reset()"
+            {% endif %}
+        >
             <img src="{{ url_for("static", filename="icons/reset-icon.svg") }}">
             <span>Reset</span>
         </button>

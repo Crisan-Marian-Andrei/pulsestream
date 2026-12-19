@@ -4,6 +4,12 @@
     max-width: 35rem;
 }
 
+.overview-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
 /* --- Dashboard kpi cards --- */
 
 .dashboard-kpi-cards {

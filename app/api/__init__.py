@@ -66,6 +66,39 @@ def _get_recent_runs(db) -> list[RunInfo]:
     ]
 
 
+def _get_overview_data(db, model_name: str, term: str | None = None, source: str | None = None) -> dict:
+    dist = StatsRepository(db).distribution(model_name, term=term, source=source)
+    total = dist["total"]
+    counts = dist["counts"]
+
+    mentions_card = MentionsKPICard.create(total)
+    sentiment_cards = [
+        SentimentKPICard.create(
+            SentimentInfo("positive", _percentage(counts["positive"], total)),
+            counts["positive"],
+        ),
+        SentimentKPICard.create(
+            SentimentInfo("neutral", _percentage(counts["neutral"], total)),
+            counts["neutral"],
+        ),
+        SentimentKPICard.create(
+            SentimentInfo("negative", _percentage(counts["negative"], total)),
+            counts["negative"],
+        ),
+    ]
+
+    raw_top_mentions = DocumentRepository(db).list_mentions(
+        model_name, term=term, source=source, limit=5, order="confidence"
+    )
+    top_mentions = [_to_mention(item) for item in raw_top_mentions]
+
+    return {
+        "mentions_card": mentions_card,
+        "sentiment_cards": sentiment_cards,
+        "top_mentions": top_mentions,
+    }
+
+
 def create_app(session_factory=None) -> Flask:
     app = Flask(__name__)
 
@@ -77,7 +110,7 @@ def create_app(session_factory=None) -> Flask:
     app.teardown_appcontext(close_db)
 
     model_name = os.environ.get("SENTIMENT_MODEL", DEFAULT_MODEL)
-    sources = [_format_source(name) for name in SOURCES]
+    sources = [(name, _format_source(name)) for name in SOURCES]
 
     # App routes
     @app.route("/")
@@ -88,40 +121,22 @@ def create_app(session_factory=None) -> Flask:
     def overview():
         db = get_db()
         keywords = [kw.term for kw in KeywordRepository(db).list_all()]
-
-        dist = StatsRepository(db).distribution(model_name)
-        total = dist["total"]
-        counts = dist["counts"]
-
-        mentions_card = MentionsKPICard.create(total)
-        sentiment_cards = [
-            SentimentKPICard.create(
-                SentimentInfo("positive", _percentage(counts["positive"], total)),
-                counts["positive"],
-            ),
-            SentimentKPICard.create(
-                SentimentInfo("neutral", _percentage(counts["neutral"], total)),
-                counts["neutral"],
-            ),
-            SentimentKPICard.create(
-                SentimentInfo("negative", _percentage(counts["negative"], total)),
-                counts["negative"],
-            ),
-        ]
-
-        raw_top_mentions = DocumentRepository(db).list_mentions(
-            model_name, limit=5, order="confidence"
-        )
-        top_mentions = [_to_mention(item) for item in raw_top_mentions]
+        data = _get_overview_data(db, model_name)
 
         return render_template(
             "overview.html",
             keywords=keywords,
             sources=sources,
-            mentions_card=mentions_card,
-            sentiment_cards=sentiment_cards,
-            top_mentions=top_mentions,
+            **data,
         )
+
+    @app.get("/overview/content")
+    def overview_partial():
+        term = request.args.get("keyword") or None
+        source = request.args.get("source") or None
+        data = _get_overview_data(get_db(), model_name, term=term, source=source)
+
+        return render_template("partials/overview_content.html", **data)
 
     @app.route("/mentions")
     def mentions():
