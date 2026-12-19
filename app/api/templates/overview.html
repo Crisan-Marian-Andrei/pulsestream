@@ -1,45 +1,13 @@
 {% extends "base.html" %}
+{% from "partials/filter_bar.html" import filter_bar %}
 
 {% block title %}Overview{% endblock %}
 {% block other_css %}
     <link rel="stylesheet" href="{{ url_for("static", filename="css/overview.css") }}">
 {% endblock %}
 
-{% block  dashboard_content %}
-    <div class="dashboard-filter-bar panel-card dashboard-component-style-1">
-        <form class="dashboard-filter-form">
-            <div class="form-group">
-                <label class="dashboard-text-style-2">Keyword</label>
-                <div class="select-group">
-                    <select class="form-control dashboard-component-style-1">
-                        <option value="">All keywords</option>
-                        {% for keyword in keywords %}
-                            <option value="{{ keyword }}">{{ keyword }}</option>
-                        {% endfor %}
-                    </select>
-                    <img src="{{ url_for("static", filename="icons/select-icon.svg") }}" class="select-icon">
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label class="dashboard-text-style-2">Source</label>
-                <div class="select-group">
-                    <select class="form-control dashboard-component-style-1">
-                        <option value="">All sources</option>
-                        {% for source in sources %}
-                            <option value="{{ source }}">{{ source }}</option>
-                        {% endfor %}
-                    </select>
-                    <img src="{{ url_for("static", filename="icons/select-icon.svg") }}" class="select-icon">
-                </div>
-            </div>
-        </form>
-        
-        <button class="filter-reset-btn dashboard-component-style-1">
-            <img src="{{ url_for("static", filename="icons/reset-icon.svg") }}">
-            <span>Reset</span>
-        </button>
-    </div>
+{% block dashboard_content %}
+    {{ filter_bar(keywords, sources, form_class="overview-filter-form") }}
 
     <section class="dashboard-kpi-cards">
         <div class="kpi-card dashboard-component-style-1">

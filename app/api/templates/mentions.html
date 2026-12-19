@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %} Mentions {% endblock %}
+{% from "partials/filter_bar.html" import filter_bar %}
+
+{% block other_css %}
+    <link rel="stylesheet" href="{{ url_for("static", filename="css/mentions.css") }}">
+{% endblock %}
+
+{% block dashboard_content %}
+    {% call filter_bar(keywords, sources, form_class="mentions-filter-form") %}
+        <div class="form-group">
+            <label class="dashboard-text-style-2" for="filter-sentiment">Sentiment</label>
+            <div class="select-group">
+                <select id="filter-sentiment" name="label" class="form-control dashboard-component-style-1">
+                    <option value="">All labels</option>
+                    <option value="positive">Positive</option>
+                    <option value="neutral">Neutral</option>
+                    <option value="negative">Negative</option>
+                </select>
+                <img src="{{ url_for("static", filename="icons/select-icon.svg") }}" class="select-icon">
+            </div>
+        </div>
+    {% endcall %}
+
+    <section class="mentions-section table-card dashboard-component-style-1">
+        <div class="mentions-header table-header dashboard-component-style-6" aria-hidden="true">
+            <span>Mention</span>
+
+            <div class="mentions-header-group">
+                <span>Sentiment</span>
+                <span>Source</span>
+                <span>Keyword</span>
+            </div>
+
+            <div class="mentions-header-group">
+                <span>Author</span>
+                <span>Published</span>
+            </div>
+        </div>
+
+        <ul class="mentions-list table-list">
+            {% for mention in mentions %}
+                {% if mention.sentiment.label == "Positive" %}
+                    {% set badge_style = "dashboard-component-style-2" %}
+                {% elif mention.sentiment.label == "Neutral" %}
+                    {% set badge_style = "dashboard-component-style-3" %}
+                {% else %}
+                    {% set badge_style = "dashboard-component-style-4" %}
+                {% endif %}
+
+                {% if mention.source == "Hacker News" %}
+                    {% set source_style = "dashboard-component-style-5" %}
+                {% elif mention.source == "RSS" %}
+                    {% set source_style = "dashboard-component-style-10" %}
+                {% endif %}
+
+                <li>
+                    <article class="mention table-row">
+                        <header class="mention-header">
+                            <a href="{{ mention.url }}" class="mention-link">
+                                <h3 class="mention-title dashboard-text-style-1">{{ mention.title }}</h3>
+                                <img src="{{ url_for("static", filename="icons/forward-page-icon.svg") }}">
+                            </a>
+                            <p class="mention-description dashboard-text-style-2">{{ mention.description }}</p>
+                        </header>
+
+                        <div class="mention-badges">
+                            <span class="badge {{ badge_style }}">{{ mention.sentiment }}</span>
+                            <span class="badge {{ source_style }}">{{ mention.source }}</span>
+                            <span class="badge dashboard-component-style-3">{{ mention.keyword }}</span>
+                        </div>
+
+                        <footer class="mention-footer">
+                            <span class="mention-author dashboard-text-style-2">{{ mention.author }}</span>
+                            <time class="mention-date dashboard-text-style-2">{{ mention.date }}</time>
+                        </footer>
+                    </article>
+                </li>
+            {% endfor %}
+        </ul>
+
+        <div class="mentions-pagination">
+            <span class="dashboard-text-style-2">Showing 1–{{ mentions | length }} of {{ total_mentions }} mentions</span>
+            <div class="pagination-buttons">
+                <button type="button" class="pagination-btn dashboard-component-style-1 dashboard-text-style-2" disabled>&lsaquo; Previous</button>
+                <button type="button" class="pagination-btn dashboard-component-style-1 dashboard-text-style-4">Next &rsaquo;</button>
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -208,3 +208,46 @@ select, button {
 .table-row:hover {
     transform: scale(1.01);
 }
+
+/* --- Filter Bar --- */
+
+.filter-bar {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+}
+
+.filter-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: 1rem;
+    width: 100%;
+}
+
+.filter-reset-btn {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    padding: .5rem .75rem;
+    appearance: none;
+    border-radius: .5rem;
+    transition: ease 0.2s;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.filter-reset-btn:hover {
+    transform: scale(1.05);
+}
+
+@media (min-width: 30rem) {
+    .filter-bar {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+    }
+
+    .filter-reset-btn {
+        align-self: flex-end;
+    }
+}

@@ -1,31 +1,7 @@
 /* --- Dashboard overview filter bar --- */
 
-.dashboard-filter-bar {
-    display: flex;
-    flex-direction: column;
-    gap: .5rem;
-}
-
-.dashboard-filter-form {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
+.overview-filter-form {
     max-width: 35rem;
-    width: 100%;
-}
-
-.filter-reset-btn {
-    display: flex;
-    gap: .25rem;
-    padding: .5rem;
-    appearance: none;
-    border-radius: .5rem;
-    transition: ease 0.2s;
-    justify-content: center;
-}
-
-.filter-reset-btn:hover {
-    transform: scale(1.05);
 }
 
 /* --- Dashboard kpi cards --- */
@@ -84,15 +60,6 @@
 /* --- Responsive --- */
 
 @media (min-width: 30rem) {
-    .filter-reset-btn {
-        align-self: flex-end;
-    }
-
-    .dashboard-filter-bar {
-        justify-content: space-between;
-        flex-direction: row;
-    }
-
     .dashboard-kpi-cards {
         grid-template-columns: repeat(2, 1fr);
     }
