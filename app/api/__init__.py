@@ -1,8 +1,52 @@
 # Flask Application Factory
-from flask import Flask, render_template, redirect, url_for
+import os
 
-from app.api.db import close_db
+from flask import Flask, redirect, render_template, url_for
+
+from app.api.components.kpi_card import MentionsKPICard, SentimentKPICard
+from app.api.components.mention import Mention
+from app.api.components.run_info import RunInfo
+from app.api.components.sentiment_info import SentimentInfo
+from app.api.db import close_db, get_db
+from app.db.repositories import (
+    DocumentRepository,
+    KeywordRepository,
+    PipelineRunRepository,
+    StatsRepository,
+)
 from app.db.session import SessionLocal, init_db
+from app.ingestion.registry import SOURCES
+from app.nlp.analyzer import DEFAULT_MODEL
+
+SOURCE_LABELS = {
+    "google_news": "RSS",
+    "hackernews": "Hacker News",
+}
+
+
+def _format_source(source: str) -> str:
+    return SOURCE_LABELS.get(source, source)
+
+
+def _percentage(count: int, total: int) -> int:
+    if total == 0:
+        return 0
+    return round(count / total * 100)
+
+
+def _to_mention(item: dict) -> Mention:
+    title = item["title"] or item["content"][:100]
+    return Mention(
+        title=title,
+        description=item["content"],
+        sentiment=SentimentInfo(item["label"], round(item["confidence"] * 100)),
+        keyword=item["term"],
+        source=_format_source(item["source"]),
+        author=item["author"] or "-",
+        date=item["published_at"],
+        url=item["url"],
+    )
+
 
 def create_app(session_factory=None) -> Flask:
     app = Flask(__name__)
@@ -14,6 +58,9 @@ def create_app(session_factory=None) -> Flask:
     app.config["SESSION_FACTORY"] = session_factory
     app.teardown_appcontext(close_db)
 
+    model_name = os.environ.get("SENTIMENT_MODEL", DEFAULT_MODEL)
+    sources = [_format_source(name) for name in SOURCES]
+
     # App routes
     @app.route("/")
     def redirect_overview():
@@ -21,15 +68,82 @@ def create_app(session_factory=None) -> Flask:
 
     @app.route("/overview")
     def overview():
-        return render_template("base.html")
+        db = get_db()
+        keywords = [kw.term for kw in KeywordRepository(db).list_all()]
+
+        dist = StatsRepository(db).distribution(model_name)
+        total = dist["total"]
+        counts = dist["counts"]
+
+        mentions_card = MentionsKPICard.create(total)
+        sentiment_cards = [
+            SentimentKPICard.create(
+                SentimentInfo("positive", _percentage(counts["positive"], total)),
+                counts["positive"],
+            ),
+            SentimentKPICard.create(
+                SentimentInfo("neutral", _percentage(counts["neutral"], total)),
+                counts["neutral"],
+            ),
+            SentimentKPICard.create(
+                SentimentInfo("negative", _percentage(counts["negative"], total)),
+                counts["negative"],
+            ),
+        ]
+
+        raw_top_mentions = DocumentRepository(db).list_mentions(
+            model_name, limit=5, order="confidence"
+        )
+        top_mentions = [_to_mention(item) for item in raw_top_mentions]
+
+        return render_template(
+            "overview.html",
+            keywords=keywords,
+            sources=sources,
+            mentions_card=mentions_card,
+            sentiment_cards=sentiment_cards,
+            top_mentions=top_mentions,
+        )
 
     @app.route("/mentions")
     def mentions():
-        return "Mentions - @TODO"
+        db = get_db()
+        keywords = [kw.term for kw in KeywordRepository(db).list_all()]
+
+        doc_repo = DocumentRepository(db)
+        raw_mentions = doc_repo.list_mentions(model_name, limit=20, offset=0)
+        mentions_list = [_to_mention(item) for item in raw_mentions]
+        total_mentions = doc_repo.count_mentions(model_name)
+
+        return render_template(
+            "mentions.html",
+            keywords=keywords,
+            sources=sources,
+            mentions=mentions_list,
+            total_mentions=total_mentions,
+        )
 
     @app.route("/keywords")
     def keywords():
-        return "Keywords - @TODO"
+        db = get_db()
+        active_keywords = KeywordRepository(db).list_all()
+        recent_runs = [
+            RunInfo(
+                term=run["term"],
+                status=run["status"],
+                started_at=run["started_at"],
+                finished_at=run["finished_at"],
+                fetched=run["fetched"],
+                inserted=run["inserted"],
+                error=run["error"],
+            )
+            for run in PipelineRunRepository(db).list_recent()
+        ]
+
+        return render_template(
+            "keywords.html",
+            active_keywords=active_keywords,
+            recent_runs=recent_runs,
+        )
 
     return app
-    
