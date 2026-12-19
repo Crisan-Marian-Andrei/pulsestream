@@ -99,6 +99,49 @@ def _get_overview_data(db, model_name: str, term: str | None = None, source: str
     }
 
 
+def _get_mentions_data(
+    db,
+    model_name: str,
+    term: str | None = None,
+    source: str | None = None,
+    label: str | None = None,
+    page: int = 1,
+    per_page: int = 20,
+) -> dict:
+    page = max(1, page)
+    offset = (page - 1) * per_page
+
+    doc_repo = DocumentRepository(db)
+    raw_mentions = doc_repo.list_mentions(
+        model_name,
+        term=term,
+        label=label,
+        source=source,
+        limit=per_page,
+        offset=offset,
+    )
+    mentions_list = [_to_mention(item) for item in raw_mentions]
+    total_mentions = doc_repo.count_mentions(
+        model_name,
+        term=term,
+        label=label,
+        source=source,
+    )
+
+    start_idx = offset + 1 if total_mentions > 0 and mentions_list else 0
+    end_idx = offset + len(mentions_list)
+
+    return {
+        "mentions": mentions_list,
+        "total_mentions": total_mentions,
+        "page": page,
+        "start_idx": start_idx,
+        "end_idx": end_idx,
+        "has_prev": page > 1,
+        "has_next": offset + per_page < total_mentions,
+    }
+
+
 def create_app(session_factory=None) -> Flask:
     app = Flask(__name__)
 
@@ -142,19 +185,34 @@ def create_app(session_factory=None) -> Flask:
     def mentions():
         db = get_db()
         keywords = [kw.term for kw in KeywordRepository(db).list_all()]
-
-        doc_repo = DocumentRepository(db)
-        raw_mentions = doc_repo.list_mentions(model_name, limit=20, offset=0)
-        mentions_list = [_to_mention(item) for item in raw_mentions]
-        total_mentions = doc_repo.count_mentions(model_name)
+        data = _get_mentions_data(db, model_name)
 
         return render_template(
             "mentions.html",
             keywords=keywords,
             sources=sources,
-            mentions=mentions_list,
-            total_mentions=total_mentions,
+            **data,
         )
+
+    @app.get("/mentions/content")
+    def mentions_partial():
+        term = request.args.get("keyword") or None
+        source = request.args.get("source") or None
+        label = request.args.get("label") or None
+        try:
+            page = int(request.args.get("page", 1))
+        except ValueError:
+            page = 1
+
+        data = _get_mentions_data(
+            get_db(),
+            model_name,
+            term=term,
+            source=source,
+            label=label,
+            page=page,
+        )
+        return render_template("partials/mentions_content.html", **data)
 
     @app.route("/keywords")
     def keywords():

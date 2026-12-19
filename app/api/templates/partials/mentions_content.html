@@ -1,0 +1,94 @@
+<section id="mentions-content" class="mentions-section table-card dashboard-component-style-1">
+    <div class="mentions-header table-header dashboard-component-style-6" aria-hidden="true">
+        <span>Mention</span>
+
+        <div class="mentions-header-group">
+            <span>Sentiment</span>
+            <span>Source</span>
+            <span>Keyword</span>
+        </div>
+
+        <div class="mentions-header-group">
+            <span>Author</span>
+            <span>Published</span>
+        </div>
+    </div>
+
+    <ul class="mentions-list table-list">
+        {% for mention in mentions %}
+            {% if mention.sentiment.label == "Positive" %}
+                {% set badge_style = "dashboard-component-style-2" %}
+            {% elif mention.sentiment.label == "Neutral" %}
+                {% set badge_style = "dashboard-component-style-3" %}
+            {% else %}
+                {% set badge_style = "dashboard-component-style-4" %}
+            {% endif %}
+
+            {% if mention.source == "Hacker News" %}
+                {% set source_style = "dashboard-component-style-5" %}
+            {% elif mention.source == "RSS" %}
+                {% set source_style = "dashboard-component-style-10" %}
+            {% endif %}
+
+            <li>
+                <article class="mention table-row">
+                    <header class="mention-header">
+                        <a href="{{ mention.url }}" class="mention-link" target="_blank" rel="noopener">
+                            <h3 class="mention-title dashboard-text-style-1">{{ mention.title }}</h3>
+                            <img src="{{ url_for("static", filename="icons/forward-page-icon.svg") }}">
+                        </a>
+                        <p class="mention-description dashboard-text-style-2">{{ mention.description }}</p>
+                    </header>
+
+                    <div class="mention-badges">
+                        <span class="badge {{ badge_style }}">{{ mention.sentiment }}</span>
+                        <span class="badge {{ source_style }}">{{ mention.source }}</span>
+                        <span class="badge dashboard-component-style-3">{{ mention.keyword }}</span>
+                    </div>
+
+                    <footer class="mention-footer">
+                        <span class="mention-author dashboard-text-style-2">{{ mention.author }}</span>
+                        <time class="mention-date dashboard-text-style-2">{{ mention.date }}</time>
+                    </footer>
+                </article>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <div class="mentions-pagination">
+        <span class="dashboard-text-style-2">
+            {% if total_mentions > 0 %}
+                Showing {{ start_idx }}–{{ end_idx }} of {{ total_mentions }} mentions
+            {% else %}
+                Showing 0 of 0 mentions
+            {% endif %}
+        </span>
+        <div class="pagination-buttons">
+            <button
+                type="button"
+                class="pagination-btn dashboard-component-style-1 {{ 'dashboard-text-style-4' if has_prev else 'dashboard-text-style-2' }}"
+                {% if has_prev %}
+                    hx-get="{{ url_for("mentions_partial", page=page - 1) }}"
+                    hx-include="#filter-form"
+                    hx-target="#mentions-content"
+                    hx-swap="outerHTML"
+                {% else %}
+                    disabled
+                {% endif %}
+            >&lsaquo; Previous</button>
+
+            <button
+                type="button"
+                class="pagination-btn dashboard-component-style-1 {{ 'dashboard-text-style-4' if has_next else 'dashboard-text-style-2' }}"
+                {% if has_next %}
+                    hx-get="{{ url_for("mentions_partial", page=page + 1) }}"
+                    hx-include="#filter-form"
+                    hx-target="#mentions-content"
+                    hx-swap="outerHTML"
+                {% else %}
+                    disabled
+                {% endif %}
+            >Next &rsaquo;</button>
+        </div>
+    </div>
+</section>
