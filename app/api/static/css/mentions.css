@@ -1,0 +1,103 @@
+/* --- Mentions filter bar --- */
+
+.mentions-filter-form {
+    max-width: 50rem;
+}
+
+/* --- Mentions list --- */
+
+.mention-header {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+}
+
+.mention-link {
+    display: flex;
+    align-items: flex-start;
+    gap: .5rem;
+}
+
+.mention-description {
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.mention-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    align-items: center;
+}
+
+.mention-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: .5rem;
+}
+
+/* --- Pagination --- */
+
+.mentions-pagination {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    padding-top: .75rem;
+    padding-inline: 1rem;
+    border-top: 2px solid #E8E7ED;
+}
+
+.pagination-buttons {
+    display: flex;
+    gap: .5rem;
+}
+
+.pagination-btn {
+    padding: .45rem .9rem;
+    border-radius: .5rem;
+    transition: ease 0.2s;
+}
+
+.pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination-btn:not(:disabled):hover {
+    transform: scale(1.03);
+}
+
+/* --- Responsive --- */
+
+@media (min-width: 35rem) {
+    .mentions-pagination {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+@media (min-width: 95rem) {
+    .mentions-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) repeat(5, 8rem);
+        gap: 2rem;
+    }
+
+    .mentions-header-group,
+    .mention-badges,
+    .mention-footer {
+        display: contents;
+    }
+
+    .mention {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) repeat(5, 8rem);
+        gap: 2rem;
+        align-items: center;
+        justify-items: flex-start;
+    }
+}
