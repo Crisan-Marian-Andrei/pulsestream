@@ -1,0 +1,56 @@
+{% macro stat_style(stat_value) -%}
+    {%- set parsed = stat_value | int(default=none) -%}
+    {%- if parsed is none -%}
+        dashboard-component-style-11
+    {%- elif parsed == 0 -%}
+        dashboard-component-style-3
+    {%- elif parsed > 0 -%}
+        dashboard-component-style-2
+    {%- endif -%}
+{%- endmacro %}
+
+{% set has_running = force_poll | default(false) or (recent_runs | selectattr("status", "equalto", "Running") | list | length > 0) %}
+
+<ul
+    id="recent-runs-list"
+    class="recent-runs-list table-list"
+    hx-get="{{ url_for("recent_runs_partial") }}"
+    hx-trigger="{{ 'every 2s, refreshRuns from:body' if has_running else 'refreshRuns from:body' }}"
+    hx-swap="outerHTML"
+>
+    {% for run in recent_runs %}
+        {% if run.status == "Success" %}
+            {% set status_style = "dashboard-component-style-2" %}
+        {% elif run.status == "Running" %}
+            {% set status_style = "dashboard-component-style-10" %}
+        {% else %}
+            {% set status_style = "dashboard-component-style-4" %}
+        {% endif %}
+
+        <li class="table-row">
+            <div class="run-header">
+                <span class="dashboard-text-style-1">{{ run.term }}</span>
+                <span class="badge {{ status_style }}">{{ run.status }}</span>
+            </div>
+
+            <div class="run-timestamps">
+                <span class="dashboard-text-style-2">{{ run.started_at }}</span>
+                <span class="dashboard-text-style-2">{{ run.finished_at }}</span>
+            </div>
+
+            <div class="run-stats">
+                <span class="run-fetched-stats-mobile badge {{ stat_style(run.fetched) }}">Fetched: {{ run.fetched }}</span>
+                <span class="run-stats-separator-mobile dashboard-text-style-2">&#8226;</span>
+                <span class="run-inserted-stats-mobile badge {{ stat_style(run.inserted) }}">Inserted: {{ run.inserted }}</span>
+
+                <span class="run-fetched-stats-desktop dashboard-text-style-2">{{ run.fetched }}</span>
+                <span class="run-inserted-stats-desktop dashboard-text-style-2">{{ run.inserted }}</span>
+            </div>
+
+            {% if run.error != "-" %}
+                <span class="run-error-mobile badge dashboard-component-style-4">Error: {{ run.error }}</span>
+            {% endif %}
+            <span class="run-error-desktop dashboard-text-style-2">{{ run.error }}</span>
+        </li>
+    {% endfor %}
+</ul>

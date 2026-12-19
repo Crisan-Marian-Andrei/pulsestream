@@ -1,13 +1,16 @@
 # Flask Application Factory
 import os
+import threading
 
-from flask import Flask, redirect, render_template, url_for
+from flask import Flask, redirect, render_template, request, url_for
 
 from app.api.components.kpi_card import MentionsKPICard, SentimentKPICard
 from app.api.components.mention import Mention
 from app.api.components.run_info import RunInfo
 from app.api.components.sentiment_info import SentimentInfo
 from app.api.db import close_db, get_db
+from app.cli import run_once
+from app.db.models import Keyword
 from app.db.repositories import (
     DocumentRepository,
     KeywordRepository,
@@ -16,7 +19,7 @@ from app.db.repositories import (
 )
 from app.db.session import SessionLocal, init_db
 from app.ingestion.registry import SOURCES
-from app.nlp.analyzer import DEFAULT_MODEL
+from app.nlp.analyzer import DEFAULT_MODEL, analyzer
 
 SOURCE_LABELS = {
     "google_news": "RSS",
@@ -46,6 +49,21 @@ def _to_mention(item: dict) -> Mention:
         date=item["published_at"],
         url=item["url"],
     )
+
+
+def _get_recent_runs(db) -> list[RunInfo]:
+    return [
+        RunInfo(
+            term=run["term"],
+            status=run["status"],
+            started_at=run["started_at"],
+            finished_at=run["finished_at"],
+            fetched=run["fetched"],
+            inserted=run["inserted"],
+            error=run["error"],
+        )
+        for run in PipelineRunRepository(db).list_recent()
+    ]
 
 
 def create_app(session_factory=None) -> Flask:
@@ -127,23 +145,68 @@ def create_app(session_factory=None) -> Flask:
     def keywords():
         db = get_db()
         active_keywords = KeywordRepository(db).list_all()
-        recent_runs = [
-            RunInfo(
-                term=run["term"],
-                status=run["status"],
-                started_at=run["started_at"],
-                finished_at=run["finished_at"],
-                fetched=run["fetched"],
-                inserted=run["inserted"],
-                error=run["error"],
-            )
-            for run in PipelineRunRepository(db).list_recent()
-        ]
+        recent_runs = _get_recent_runs(db)
 
         return render_template(
             "keywords.html",
             active_keywords=active_keywords,
             recent_runs=recent_runs,
+        )
+
+    @app.post("/keywords")
+    def add_keyword():
+        term = request.form.get("keyword", "").strip().lower()
+        if not term:
+            return ("Keyword is required", 400)
+
+        try:
+            interval = int(request.form.get("interval", 30))
+            if interval < 1:
+                interval = 30
+        except ValueError:
+            interval = 30
+
+        db = get_db()
+        repo = KeywordRepository(db)
+        repo.get_or_create(term, interval)
+        return render_template(
+            "partials/active_keywords_list.html",
+            active_keywords=repo.list_all(),
+        )
+
+    @app.delete("/keywords/<int:keyword_id>")
+    def delete_keyword(keyword_id: int):
+        deleted = KeywordRepository(get_db()).delete(keyword_id)
+        if not deleted:
+            return ("", 404)
+        return ("", 200, {"HX-Trigger": "refreshRuns"})
+
+    @app.post("/keywords/<int:keyword_id>/run")
+    def run_keyword(keyword_id: int):
+        db = get_db()
+        kw = db.get(Keyword, keyword_id)
+        if kw is None:
+            return ("", 404)
+
+        thread = threading.Thread(
+            target=run_once,
+            args=(kw.term, 7, analyzer),
+            daemon=True,
+        )
+        thread.start()
+
+        return render_template(
+            "partials/recent_runs_list.html",
+            recent_runs=_get_recent_runs(db),
+            force_poll=True,
+        )
+
+    @app.get("/keywords/runs")
+    def recent_runs_partial():
+        return render_template(
+            "partials/recent_runs_list.html",
+            recent_runs=_get_recent_runs(get_db()),
+            force_poll=False,
         )
 
     return app
