@@ -1,0 +1,173 @@
+/* --- Dashboard search bar --- */
+
+.dashboard-search-bar {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.dashboard-search-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.dashboard-search-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.add-keyword-btn {
+    transition: ease 0.2s;
+}
+
+.add-keyword-btn:hover {
+    transform: scale(1.01);
+}
+
+/* --- Dashboard active keywords --- */
+
+.active-keyword-metadata {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.keyword-created {
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+.active-keyword-buttons {
+    display: flex;
+    gap: .75rem;
+}
+
+.active-keyword-btn {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    flex: 1;
+    justify-content: center;
+    padding: .5rem .75rem;
+    font-weight: 600;
+    font-size: .85rem;
+    transition: ease 0.2s;
+}
+
+.active-keyword-btn:hover {
+    transform: scale(1.01);
+}
+
+/* --- Recent runs --- */
+
+/* --- Recent runs --- */
+
+.run-fetched-stats-desktop,
+.run-inserted-stats-desktop,
+.run-error-desktop {
+    display: none;
+}
+
+.run-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.run-error-mobile {
+    align-self: flex-start;
+}
+
+/* --- Responsive --- */
+
+@media (min-width: 40rem) {
+    .dashboard-search-content {
+        flex-direction: row;
+        align-items: flex-end;
+    }
+
+    .dashboard-search-form {
+        flex: 1;
+        flex-direction: row;
+    }
+
+    .search-form-group {
+        flex: 1;
+    }
+}
+
+@media (min-width: 45rem) {
+    .active-keyword-metadata {
+        display: contents;
+    }
+
+    .keyword-created {
+        margin-left: 0;
+    }
+
+    .dashboard-search-header {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) 15rem;
+        gap: 1rem;
+    }
+
+    .active-keywords-list li {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) 15rem;
+        gap: 1rem;
+        align-items: center;
+        justify-items: start;
+    }
+
+    .active-keyword-buttons,
+    .dashboard-search-header span:last-child {
+        justify-self: end;
+    }
+
+    .active-keyword-btn {
+        flex: none;
+    }
+}
+
+@media (min-width: 65rem) {
+    .active-keyword-buttons,
+    .dashboard-search-header span:last-child {
+        justify-self: start;
+    }
+}
+
+@media (min-width: 95rem) {
+    .dashboard-recent-runs-header {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .recent-runs-list li {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 1rem;
+        align-items: center;
+        justify-items: start;
+    }
+
+    .run-header,
+    .run-timestamps,
+    .run-stats {
+        display: contents;
+    }
+
+    .run-fetched-stats-mobile,
+    .run-stats-separator-mobile,
+    .run-inserted-stats-mobile,
+    .run-error-mobile {
+        display: none;
+    }
+
+    .run-fetched-stats-desktop,
+    .run-inserted-stats-desktop,
+    .run-error-desktop {
+        display: inline;
+    }
+}

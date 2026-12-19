@@ -6,14 +6,13 @@
 {% endblock %}
 
 {% block  dashboard_content %}
-    <h1 class="page-title dashboard-text-style-3">Overview</h1>
-    
-    <div class="dashboard-filter-bar dashboard-component-style-1">
+    <div class="dashboard-filter-bar panel-card dashboard-component-style-1">
         <form class="dashboard-filter-form">
-            <div class="filter-form-group">
-                <label class="filter-form-label dashboard-text-style-2">Keyword</label>
+            <div class="form-group">
+                <label class="dashboard-text-style-2">Keyword</label>
                 <div class="select-group">
-                    <select class="filter-form-select dashboard-component-style-1">
+                    <select class="form-control dashboard-component-style-1">
+                        <option value="">All keywords</option>
                         {% for keyword in keywords %}
                             <option value="{{ keyword }}">{{ keyword }}</option>
                         {% endfor %}
@@ -22,10 +21,11 @@
                 </div>
             </div>
 
-            <div class="filter-form-group">
-                <label class="filter-form-label dashboard-text-style-2">Source</label>
+            <div class="form-group">
+                <label class="dashboard-text-style-2">Source</label>
                 <div class="select-group">
-                    <select class="filter-form-select dashboard-component-style-1">
+                    <select class="form-control dashboard-component-style-1">
+                        <option value="">All sources</option>
                         {% for source in sources %}
                             <option value="{{ source }}">{{ source }}</option>
                         {% endfor %}
@@ -80,10 +80,24 @@
         {% endfor %}
     </section>
 
-    <section class="dashboard-top-mentions dashboard-component-style-1">
+    <section class="dashboard-top-mentions table-card dashboard-component-style-1">
         <h2 class="top-mentions-label dashboard-text-style-3">Top Mentions</h2>
         <p class="top-mentions-description dashboard-text-style-2">Most relevant recent items</p>
-        <ul class="top-mentions-list">
+        <div class="top-mentions-header table-header dashboard-component-style-6" aria-hidden="true">
+            <span>Article</span>
+            
+            <div class="top-mentions-header-group">
+                <span>Sentiment</span>
+                <span>Source</span>
+                <span>Keyword</span>
+            </div>
+            
+            <div class="top-mentions-header-group">
+                <span>Author</span>
+                <span>Published</span>
+            </div>
+        </div>
+        <ul class="top-mentions-list table-list">
             {% for mention in top_mentions %}
                 {% if mention.sentiment.label == "Positive" %}
                     {% set badge_style = "dashboard-component-style-2" %}
@@ -93,8 +107,14 @@
                     {% set badge_style = "dashboard-component-style-4" %}
                 {% endif %}
 
+                {% if mention.source == "Hacker News" %}
+                    {% set source_style = "dashboard-component-style-5" %}
+                {% elif mention.source == "RSS" %}
+                    {% set source_style = "dashboard-component-style-10" %}
+                {% endif %}
+
                 <li>
-                    <article class="mention">
+                    <article class="mention table-row">
                         <header class="mention-header">
                             <a href="{{ mention.url }}" class="mention-link">
                                 <h3 class="mention-title dashboard-text-style-1"> {{ mention.title }}</h3>
@@ -104,10 +124,10 @@
 
                         <div class="mention-badges">
                             <span class="badge {{ badge_style }}">{{ mention.sentiment }}</span>
-                            <span class="badge dashboard-component-style-5">{{ mention.source }}</span>
+                            <span class="badge {{ source_style }}">{{ mention.source }}</span>
                             <span class="badge dashboard-component-style-3">{{ mention.keyword }}</span>
                         </div>
-
+                        
                         <footer class="mention-footer">
                             <span class="mention-author dashboard-text-style-2">{{ mention.author }}</span>
                             <time class="mention-date dashboard-text-style-2">{{ mention.date }}</time>

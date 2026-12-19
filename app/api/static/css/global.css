@@ -5,6 +5,7 @@
     padding: 0;
     margin: 0;
     box-sizing: border-box;
+    font-family: inherit;
 }
 
 body {
@@ -15,6 +16,19 @@ body {
 a {
     text-decoration: none;
     color: inherit;
+}
+
+ul {
+    list-style-type: none;
+}
+
+select, input, button {
+    outline: none;
+    border: none;
+}
+
+select, button {
+    cursor: pointer;
 }
 
 /* --- Dashboard styles --- */
@@ -45,9 +59,49 @@ a {
     color: #AE520C;
 }
 
+.dashboard-component-style-6 {
+    background-color: #FAFBFA;
+    color: #0E162B;
+    font-weight: 600; 
+    border-bottom: 2px solid #E8E7ED;
+    padding-inline: 1rem;
+}
+
+.dashboard-component-style-7 {
+    background-color: #4840E3;
+    color: #FFF;
+    padding: .5rem 1rem;
+    border-radius: .5rem;
+}
+
+.dashboard-component-style-8 {
+    color: #4840E3;
+    border: 1px solid #4840E3;
+    background-color: #FFF;
+    border-radius: .5rem;
+}
+
+.dashboard-component-style-9 {
+    color: #C84B49;
+    border: 1px solid #C84B49;
+    background-color: #FFF;
+    border-radius: .5rem;
+}
+
+.dashboard-component-style-10 {
+    color: #0B3792;
+    background-color: #D9E9FF;
+}
+
+.dashboard-component-style-11 {
+    color: #A0A8B1;
+    background-color: #F9FBFC;
+}
+
 .dashboard-text-style-1 {
     color: #0E162B;
     font-weight: 600;
+    font-size: 1rem;
 }
 
 .dashboard-text-style-2 {
@@ -59,6 +113,98 @@ a {
 .dashboard-text-style-3 {
     color: #0E162B;
     font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.dashboard-text-style-4 {
+    color: #0E162B;
+    font-weight: 600;
+    font-size: .85rem;
 }
 
 /* --- Dashboard styles --- */
+
+.page-title {
+    font-size: 1.8rem;
+}
+
+.badge {
+    padding: .3rem .5rem;
+    border-radius: 1rem;
+    font-size: .85rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+/* --- Reusable Form & Panel --- */
+
+.panel-card {
+    padding: 1rem 1.5rem;
+    border-radius: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: .5rem;
+    border-radius: .5rem;
+    font-size: .85rem;
+    color: #0E162B;
+    appearance: none;
+}
+
+.select-group {
+    position: relative;
+}
+
+.select-icon {
+    position: absolute;
+    right: .5rem;
+    top: .5rem;
+    pointer-events: none;
+}
+
+/* --- Data Table Card --- */
+
+.table-card {
+    display: grid;
+    gap: .75rem;
+    padding: 1.5rem;
+    border-radius: 1rem;
+}
+
+.table-header {
+    display: none;
+    padding-block: 1rem;
+    font-size: .85rem;
+}
+
+.table-list {
+    display: grid;
+}
+
+.table-row {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    border-bottom: 2px solid #E8E7ED;
+    padding-inline: 1rem;
+    padding-block: 1rem;
+    transition: ease 0.2s;
+}
+
+.table-row:last-child,
+.table-list > li:last-child .table-row {
+    border-bottom: none;
+}
+
+.table-row:hover {
+    transform: scale(1.01);
+}

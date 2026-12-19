@@ -43,13 +43,12 @@
     display: flex;
     gap: 1rem;
     color: #fff;
-    list-style-type: none;
 }
 
 .navbar-link {
     display: flex;
     align-items: center;
-    gap: 1.125rem;
+    gap: .75rem;
     padding: .75rem 0.75rem;
     width: 100%;
 }

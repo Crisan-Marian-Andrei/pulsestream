@@ -4,16 +4,16 @@ class SentimentInfo:
         self._percentage = percentage
 
     @property
-    def label(self):
+    def label(self) -> str:
         return self._label
 
     @label.setter
-    def label(self, label: str):
+    def label(self, label: str) -> None:
         self._label = label.capitalize()
 
     @property
-    def percentage(self):
+    def percentage(self) -> int:
         return self._percentage
 
-    def __str__(self):
+    def __str__(self) -> None:
         return f"{self.label} {self.percentage}%"
