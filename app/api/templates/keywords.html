@@ -47,7 +47,7 @@
                     <div class="active-keyword-metadata">
                         <span class="keyword-value dashboard-text-style-1">{{ active_keyword.term }}</span>
                         <span class="badge dashboard-component-style-3">{{ active_keyword.interval_minutes }} min</span>
-                        <span class="keyword-created dashboard-text-style-2">{{ active_keyword.created_at }}</span>
+                        <span class="keyword-created dashboard-text-style-2">{{ active_keyword.created_at.strftime("%b %d, %Y") }}</span>
                     </div>
                     
                     <div class="active-keyword-buttons">
