@@ -200,7 +200,7 @@ select, button {
     transition: ease 0.2s;
 }
 
-.table-row:last-child,
+.table-list > .table-row:last-child,
 .table-list > li:last-child .table-row {
     border-bottom: none;
 }

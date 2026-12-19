@@ -1,0 +1,36 @@
+<ul id="active-keywords-list" class="active-keywords-list table-list">
+    {% for active_keyword in active_keywords %}
+        <li class="table-row">
+            <div class="active-keyword-metadata">
+                <span class="keyword-value dashboard-text-style-1">{{ active_keyword.term }}</span>
+                <span class="badge dashboard-component-style-3">{{ active_keyword.interval_minutes }} min</span>
+                <span class="keyword-created dashboard-text-style-2">{{ active_keyword.created_at.strftime("%b %d, %Y") }}</span>
+            </div>
+
+            <div class="active-keyword-buttons">
+                <button
+                    type="button"
+                    class="active-keyword-btn dashboard-component-style-8"
+                    hx-post="{{ url_for("run_keyword", keyword_id=active_keyword.id) }}"
+                    hx-target="#recent-runs-list"
+                    hx-swap="outerHTML"
+                >
+                    <img src="{{ url_for("static", filename="icons/run-icon.svg") }}">
+                    <span>Run now</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="active-keyword-btn dashboard-component-style-9"
+                    hx-delete="{{ url_for("delete_keyword", keyword_id=active_keyword.id) }}"
+                    hx-target="closest li"
+                    hx-swap="outerHTML"
+                    hx-confirm="Delete '{{ active_keyword.term }}' and all its mentions?"
+                >
+                    <img src="{{ url_for("static", filename="icons/delete-icon.svg") }}">
+                    <span>Delete</span>
+                </button>
+            </div>
+        </li>
+    {% endfor %}
+</ul>

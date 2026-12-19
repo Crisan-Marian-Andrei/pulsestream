@@ -9,27 +9,34 @@
     <div class="dashboard-search-bar panel-card dashboard-component-style-1">
         <h2 class="dashboard-text-style-3">Add Keyword</h2>
         <div class="dashboard-search-content">
-            <form class="dashboard-search-form">
+            <form
+                id="add-keyword-form"
+                class="dashboard-search-form"
+                hx-post="{{ url_for("add_keyword") }}"
+                hx-target="#active-keywords-list"
+                hx-swap="outerHTML"
+                hx-on::after-request="if(event.detail.successful) this.reset()"
+            >
                 <div class="search-form-group form-group">
                     <label class="dashboard-text-style-4" for="keyword">Keyword</label>
-                    <input 
-                        class="form-control dashboard-component-style-1" 
-                        placeholder="Enter keyword term (e.g. nvidia, openai)..." 
-                        type="text" id="keyword" name="keyword"
+                    <input
+                        class="form-control dashboard-component-style-1"
+                        placeholder="Enter keyword term (e.g. nvidia, openai)..."
+                        type="text" id="keyword" name="keyword" required
                     >
                 </div>
 
                 <div class="search-form-group form-group">
                     <label class="dashboard-text-style-4" for="interval">Interval (min)</label>
-                    <input 
-                        class="form-control dashboard-component-style-1" 
+                    <input
+                        class="form-control dashboard-component-style-1"
                         value="30"
-                        type="text" id="interval" name="interval"
+                        type="number" min="1" id="interval" name="interval" required
                     >
                 </div>
             </form>
 
-            <button class="add-keyword-btn dashboard-component-style-7">+ Add Keyword</button>
+            <button type="submit" form="add-keyword-form" class="add-keyword-btn dashboard-component-style-7">+ Add Keyword</button>
         </div>
     </div>
 
@@ -41,29 +48,7 @@
             <span>Created</span>
             <span>Actions</span>
         </div>
-        <ul class="active-keywords-list table-list">
-            {% for active_keyword in active_keywords %}
-                <li class="table-row">
-                    <div class="active-keyword-metadata">
-                        <span class="keyword-value dashboard-text-style-1">{{ active_keyword.term }}</span>
-                        <span class="badge dashboard-component-style-3">{{ active_keyword.interval_minutes }} min</span>
-                        <span class="keyword-created dashboard-text-style-2">{{ active_keyword.created_at.strftime("%b %d, %Y") }}</span>
-                    </div>
-                    
-                    <div class="active-keyword-buttons">
-                        <button class="active-keyword-btn dashboard-component-style-8">
-                            <img src="{{ url_for("static", filename="icons/run-icon.svg") }}">
-                            <span>Run now</span>
-                        </button>
-
-                        <button class="active-keyword-btn dashboard-component-style-9">
-                            <img src="{{ url_for("static", filename="icons/delete-icon.svg") }}">
-                            <span>Delete</span>
-                        </button>
-                    </div>
-                </li>
-            {% endfor %}
-        </ul>
+        {% include "partials/active_keywords_list.html" %}
     </section>
 
     <section class="dashboard-recent-runs table-card dashboard-component-style-1">
@@ -77,53 +62,6 @@
             <span>Inserted</span>
             <span>Error</span>
         </div>
-        {% macro stat_style(stat_value) -%}
-            {%- set parsed = stat_value | int(default=none) -%}
-            {%- if parsed is none -%}
-                dashboard-component-style-11
-            {%- elif parsed == 0 -%}
-                dashboard-component-style-3
-            {%- elif parsed > 0 -%}
-                dashboard-component-style-2
-            {%- endif -%}
-        {%- endmacro %}
-
-        <ul class="recent-runs-list table-list">
-            {% for run in recent_runs %}
-                {% if run.status == "Success" %}
-                    {% set status_style = "dashboard-component-style-2" %}
-                {% elif run.status == "Running" %}
-                    {% set status_style = "dashboard-component-style-10" %}
-                {% else %}
-                    {% set status_style = "dashboard-component-style-4" %}
-                {% endif %}
-
-                <li class="table-row">
-                    <div class="run-header">
-                        <span class="dashboard-text-style-1">{{ run.term }}</span>
-                        <span class="badge {{ status_style }}">{{ run.status }}</span>
-                    </div>
-
-                    <div class="run-timestamps">
-                        <span class="dashboard-text-style-2">{{ run.started_at }}</span>
-                        <span class="dashboard-text-style-2">{{ run.finished_at }}</span>
-                    </div>
-
-                    <div class="run-stats">
-                        <span class="run-fetched-stats-mobile badge {{ stat_style(run.fetched) }}">Fetched: {{ run.fetched }}</span>
-                        <span class="run-stats-separator-mobile dashboard-text-style-2">&#8226;</span>
-                        <span class="run-inserted-stats-mobile badge {{ stat_style(run.inserted) }}">Inserted: {{ run.inserted }}</span>
-
-                        <span class="run-fetched-stats-desktop dashboard-text-style-2">{{ run.fetched }}</span>
-                        <span class="run-inserted-stats-desktop dashboard-text-style-2">{{ run.inserted }}</span>
-                    </div>
-
-                    {% if run.error != "-" %}
-                        <span class="run-error-mobile badge dashboard-component-style-4">Error: {{ run.error }}</span>
-                    {% endif %}
-                    <span class="run-error-desktop dashboard-text-style-2">{{ run.error }}</span>
-                </li>
-            {% endfor %}
-        </ul>
+        {% include "partials/recent_runs_list.html" %}
     </section>
 {% endblock %}
