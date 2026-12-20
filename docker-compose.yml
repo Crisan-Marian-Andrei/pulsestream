@@ -1,0 +1,35 @@
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_URL: sqlite:////data/app.db
+      HF_HOME: /cache/huggingface
+      SENTIMENT_MODEL: ${SENTIMENT_MODEL:-cardiffnlp/twitter-roberta-base-sentiment-latest}
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    volumes:
+      - pulsestream_data:/data
+      - hf_cache:/cache/huggingface
+    restart: unless-stopped
+
+  worker:
+    build: .
+    command: ["python", "-m", "app.cli", "worker"]
+    environment:
+      DATABASE_URL: sqlite:////data/app.db
+      HF_HOME: /cache/huggingface
+      SENTIMENT_MODEL: ${SENTIMENT_MODEL:-cardiffnlp/twitter-roberta-base-sentiment-latest}
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    volumes:
+      - pulsestream_data:/data
+      - hf_cache:/cache/huggingface
+    depends_on:
+      - web
+    restart: on-failure
+
+volumes:
+  pulsestream_data:
+  hf_cache:
