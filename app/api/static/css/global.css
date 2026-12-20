@@ -224,6 +224,25 @@ select, button {
     width: 100%;
 }
 
+.date-range-field {
+    position: relative;
+}
+
+.date-range-icon {
+    position: absolute;
+    left: .65rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1rem;
+    height: 1rem;
+    pointer-events: none;
+}
+
+.date-range-input {
+    cursor: pointer;
+    padding-left: 2.1rem;
+}
+
 .filter-reset-btn {
     display: flex;
     align-items: center;

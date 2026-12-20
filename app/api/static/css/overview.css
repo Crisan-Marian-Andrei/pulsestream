@@ -1,7 +1,7 @@
 /* --- Dashboard overview filter bar --- */
 
 .overview-filter-form {
-    max-width: 35rem;
+    max-width: 48rem;
 }
 
 .overview-content {
@@ -44,6 +44,140 @@
     font-size: 1.5rem;
 }
 
+/* --- Dashboard charts --- */
+
+.dashboard-charts {
+    display: grid;
+    gap: 1rem;
+}
+
+.chart-card {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    min-width: 0;
+}
+
+.chart-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: .75rem;
+}
+
+.chart-legend-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+
+.chart-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+}
+
+.legend-dot {
+    width: .55rem;
+    height: .55rem;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.legend-dot-indigo {
+    background-color: #4F46E5;
+}
+
+.legend-dot-volume {
+    background-color: #CBD5E1;
+}
+
+.legend-dot-positive {
+    background-color: #10B981;
+}
+
+.legend-dot-neutral {
+    background-color: #94A3B8;
+}
+
+.legend-dot-negative {
+    background-color: #E11D48;
+}
+
+.chart-container {
+    position: relative;
+    height: 17rem;
+    width: 100%;
+    margin-top: .5rem;
+}
+
+.chart-container canvas,
+.doughnut-wrapper canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.doughnut-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 12rem;
+    aspect-ratio: 1 / 1;
+    margin: .5rem auto;
+}
+
+.doughnut-wrapper canvas {
+    position: relative;
+    z-index: 1;
+}
+
+.doughnut-center {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.doughnut-total {
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+.doughnut-label {
+    font-size: .8rem;
+}
+
+.distribution-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: .5rem .75rem;
+    margin-top: .5rem;
+}
+
+.distribution-legend-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .2rem;
+    white-space: nowrap;
+}
+
+.distribution-legend-title {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+}
+
 /* --- Dashboard top mentions --- */
 
 .mention-link {
@@ -68,6 +202,12 @@
 @media (min-width: 30rem) {
     .dashboard-kpi-cards {
         grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 72rem) {
+    .dashboard-charts {
+        grid-template-columns: minmax(0, 2fr) minmax(17rem, 1fr);
     }
 }
 

@@ -39,6 +39,22 @@
             {% if caller is defined %}
                 {{ caller() }}
             {% endif %}
+
+            <div class="form-group">
+                <label class="dashboard-text-style-2" for="filter-date-range">Date Range</label>
+                <div class="date-range-field">
+                    <img src="{{ url_for("static", filename="icons/calendar-icon.svg") }}" class="date-range-icon" alt="">
+                    <input
+                        id="filter-date-range"
+                        type="text"
+                        placeholder="All dates"
+                        readonly
+                        class="form-control date-range-input dashboard-component-style-1"
+                    >
+                    <input type="hidden" id="filter-date-from" name="date_from">
+                    <input type="hidden" id="filter-date-to" name="date_to">
+                </div>
+            </div>
         </form>
 
         <button
@@ -48,7 +64,7 @@
                 hx-get="{{ hx_url }}"
                 hx-target="{{ hx_target }}"
                 hx-swap="outerHTML"
-                onclick="document.getElementById('filter-form').reset()"
+                onclick="resetFilterBar()"
             {% endif %}
         >
             <img src="{{ url_for("static", filename="icons/reset-icon.svg") }}">

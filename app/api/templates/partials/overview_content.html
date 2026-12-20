@@ -38,6 +38,63 @@
         {% endfor %}
     </section>
 
+    <section class="dashboard-charts">
+        <div class="chart-card dashboard-component-style-1">
+            <div class="chart-card-header">
+                <div>
+                    <h2 class="dashboard-text-style-3">Sentiment Timeline</h2>
+                    <p class="dashboard-text-style-2">Daily average sentiment over time</p>
+                </div>
+                <div class="chart-legend-inline">
+                    <span class="chart-legend-item dashboard-text-style-2">
+                        <span class="legend-dot legend-dot-indigo"></span>
+                        Sentiment (-1.0 to +1.0)
+                    </span>
+                    <span class="chart-legend-item dashboard-text-style-2">
+                        <span class="legend-dot legend-dot-volume"></span>
+                        Volume
+                    </span>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="sentiment-timeline-chart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card dashboard-component-style-1">
+            <h2 class="dashboard-text-style-3">Label Distribution</h2>
+            <div class="doughnut-wrapper">
+                <canvas id="sentiment-distribution-chart"></canvas>
+                <div class="doughnut-center">
+                    <span class="doughnut-total dashboard-text-style-3">{{ mentions_card.mentions }}</span>
+                    <span class="doughnut-label dashboard-text-style-2">Total</span>
+                </div>
+            </div>
+            <div class="distribution-legend">
+                {% for sentiment_card in sentiment_cards %}
+                    {% if sentiment_card.title == "Positive" %}
+                        {% set dot_class = "legend-dot-positive" %}
+                    {% elif sentiment_card.title == "Neutral" %}
+                        {% set dot_class = "legend-dot-neutral" %}
+                    {% else %}
+                        {% set dot_class = "legend-dot-negative" %}
+                    {% endif %}
+                    <div class="distribution-legend-item">
+                        <span class="distribution-legend-title dashboard-text-style-4">
+                            <span class="legend-dot {{ dot_class }}"></span>
+                            {{ sentiment_card.title }}
+                        </span>
+                        <span class="dashboard-text-style-2">
+                            {{ sentiment_card.percentage }}% ({{ sentiment_card.mentions }})
+                        </span>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <script id="overview-charts-data" type="application/json">{{ charts_data | tojson }}</script>
+
     <section class="dashboard-top-mentions table-card dashboard-component-style-1">
         <h2 class="top-mentions-label dashboard-text-style-3">Top Mentions</h2>
         <p class="top-mentions-description dashboard-text-style-2">Most relevant recent items</p>

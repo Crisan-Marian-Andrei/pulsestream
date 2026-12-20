@@ -1,4 +1,5 @@
 import threading
+from datetime import datetime, timedelta, timezone
 
 from flask import Blueprint, current_app, redirect, render_template, request, url_for
 
@@ -69,10 +70,48 @@ def _get_recent_runs(db) -> list[RunInfo]:
     ]
 
 
+def _parse_date_range() -> tuple[datetime | None, datetime | None]:
+    raw_days = request.args.get("days")
+    if raw_days:
+        try:
+            days = int(raw_days)
+            if days > 0:
+                since = datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(days=days)
+                return since, None
+        except ValueError:
+            pass
+
+    date_from = None
+    date_to = None
+
+    raw_from = request.args.get("date_from")
+    if raw_from:
+        try:
+            date_from = datetime.fromisoformat(raw_from)
+        except ValueError:
+            date_from = None
+
+    raw_to = request.args.get("date_to")
+    if raw_to:
+        try:
+            date_to = datetime.fromisoformat(raw_to) + timedelta(days=1)
+        except ValueError:
+            date_to = None
+
+    return date_from, date_to
+
+
 def _get_overview_data(
-    db, model_name: str, term: str | None = None, source: str | None = None
+    db,
+    model_name: str,
+    term: str | None = None,
+    source: str | None = None,
+    date_from: datetime | None = None,
+    date_to: datetime | None = None,
 ) -> dict:
-    dist = StatsRepository(db).distribution(model_name, term=term, source=source)
+    dist = StatsRepository(db).distribution(
+        model_name, term=term, source=source, date_from=date_from, date_to=date_to
+    )
     total = dist["total"]
     counts = dist["counts"]
 
@@ -93,14 +132,28 @@ def _get_overview_data(
     ]
 
     raw_top_mentions = DocumentRepository(db).list_mentions(
-        model_name, term=term, source=source, limit=5, order="confidence"
+        model_name,
+        term=term,
+        source=source,
+        date_from=date_from,
+        date_to=date_to,
+        limit=5,
+        order="confidence",
     )
     top_mentions = [_to_mention(item) for item in raw_top_mentions]
+
+    timeline = StatsRepository(db).timeline(
+        model_name, term=term, source=source, date_from=date_from, date_to=date_to
+    )
 
     return {
         "mentions_card": mentions_card,
         "sentiment_cards": sentiment_cards,
         "top_mentions": top_mentions,
+        "charts_data": {
+            "timeline": timeline,
+            "distribution": counts,
+        },
     }
 
 
@@ -110,6 +163,8 @@ def _get_mentions_data(
     term: str | None = None,
     source: str | None = None,
     label: str | None = None,
+    date_from: datetime | None = None,
+    date_to: datetime | None = None,
     page: int = 1,
     per_page: int = 20,
 ) -> dict:
@@ -122,6 +177,8 @@ def _get_mentions_data(
         term=term,
         label=label,
         source=source,
+        date_from=date_from,
+        date_to=date_to,
         limit=per_page,
         offset=offset,
     )
@@ -131,6 +188,8 @@ def _get_mentions_data(
         term=term,
         label=label,
         source=source,
+        date_from=date_from,
+        date_to=date_to,
     )
 
     start_idx = offset + 1 if total_mentions > 0 and mentions_list else 0
@@ -172,7 +231,15 @@ def overview_partial():
     model_name = current_app.config["SENTIMENT_MODEL"]
     term = request.args.get("keyword") or None
     source = request.args.get("source") or None
-    data = _get_overview_data(get_db(), model_name, term=term, source=source)
+    date_from, date_to = _parse_date_range()
+    data = _get_overview_data(
+        get_db(),
+        model_name,
+        term=term,
+        source=source,
+        date_from=date_from,
+        date_to=date_to,
+    )
 
     return render_template("partials/overview_content.html", **data)
 
@@ -198,6 +265,7 @@ def mentions_partial():
     term = request.args.get("keyword") or None
     source = request.args.get("source") or None
     label = request.args.get("label") or None
+    date_from, date_to = _parse_date_range()
     try:
         page = int(request.args.get("page", 1))
     except ValueError:
@@ -209,6 +277,8 @@ def mentions_partial():
         term=term,
         source=source,
         label=label,
+        date_from=date_from,
+        date_to=date_to,
         page=page,
     )
     return render_template("partials/mentions_content.html", **data)
