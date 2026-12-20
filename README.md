@@ -153,10 +153,10 @@ Three models were compared on 100 English texts (news headlines and Hacker News 
 ## Screenshots
 
 ### Overview
-![Overview dashboard](docs/overview.png)
+![Overview dashboard](docs/overview.jpg)
 
 ### Mentions
-![Mentions page](docs/mentions.png)
+![Mentions page](docs/mentions.jpg)
 
 ### Keywords & Recent Runs
-![Keywords page](docs/keywords.png)
+![Keywords page](docs/keywords.jpg)
