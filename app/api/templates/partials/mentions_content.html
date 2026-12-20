@@ -68,7 +68,7 @@
                 type="button"
                 class="pagination-btn dashboard-component-style-1 {{ 'dashboard-text-style-4' if has_prev else 'dashboard-text-style-2' }}"
                 {% if has_prev %}
-                    hx-get="{{ url_for("mentions_partial", page=page - 1) }}"
+                    hx-get="{{ url_for("web.mentions_partial", page=page - 1) }}"
                     hx-include="#filter-form"
                     hx-target="#mentions-content"
                     hx-swap="outerHTML"
@@ -81,7 +81,7 @@
                 type="button"
                 class="pagination-btn dashboard-component-style-1 {{ 'dashboard-text-style-4' if has_next else 'dashboard-text-style-2' }}"
                 {% if has_next %}
-                    hx-get="{{ url_for("mentions_partial", page=page + 1) }}"
+                    hx-get="{{ url_for("web.mentions_partial", page=page + 1) }}"
                     hx-include="#filter-form"
                     hx-target="#mentions-content"
                     hx-swap="outerHTML"

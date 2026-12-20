@@ -14,7 +14,7 @@
 <ul
     id="recent-runs-list"
     class="recent-runs-list table-list"
-    hx-get="{{ url_for("recent_runs_partial") }}"
+    hx-get="{{ url_for("web.recent_runs_partial") }}"
     hx-trigger="{{ 'every 2s, refreshRuns from:body' if has_running else 'refreshRuns from:body' }}"
     hx-swap="outerHTML"
 >

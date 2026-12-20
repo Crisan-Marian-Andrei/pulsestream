@@ -12,7 +12,7 @@
             <form
                 id="add-keyword-form"
                 class="dashboard-search-form"
-                hx-post="{{ url_for("add_keyword") }}"
+                hx-post="{{ url_for("web.add_keyword") }}"
                 hx-target="#active-keywords-list"
                 hx-swap="outerHTML"
                 hx-on::after-request="if(event.detail.successful) this.reset()"
