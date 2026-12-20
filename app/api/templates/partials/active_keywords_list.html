@@ -11,7 +11,7 @@
                 <button
                     type="button"
                     class="active-keyword-btn dashboard-component-style-8"
-                    hx-post="{{ url_for("run_keyword", keyword_id=active_keyword.id) }}"
+                    hx-post="{{ url_for("web.run_keyword", keyword_id=active_keyword.id) }}"
                     hx-target="#recent-runs-list"
                     hx-swap="outerHTML"
                 >
@@ -22,7 +22,7 @@
                 <button
                     type="button"
                     class="active-keyword-btn dashboard-component-style-9"
-                    hx-delete="{{ url_for("delete_keyword", keyword_id=active_keyword.id) }}"
+                    hx-delete="{{ url_for("web.delete_keyword", keyword_id=active_keyword.id) }}"
                     hx-target="closest li"
                     hx-swap="outerHTML"
                     hx-confirm="Delete '{{ active_keyword.term }}' and all its mentions?"
