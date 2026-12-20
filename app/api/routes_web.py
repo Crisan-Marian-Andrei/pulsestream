@@ -97,10 +97,16 @@ def _get_overview_data(
     )
     top_mentions = [_to_mention(item) for item in raw_top_mentions]
 
+    timeline = StatsRepository(db).timeline(model_name, term=term, source=source)
+
     return {
         "mentions_card": mentions_card,
         "sentiment_cards": sentiment_cards,
         "top_mentions": top_mentions,
+        "charts_data": {
+            "timeline": timeline,
+            "distribution": counts,
+        },
     }
 
 
